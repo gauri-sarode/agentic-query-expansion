@@ -105,5 +105,11 @@
 
   "scope_limits": "One intervention (fixed-pool reranking), one cross-encoder, one dense encoder, BM25 first stage only. SCIDOCS's 1,000 queries resolve differences of roughly 0.01 in G at best; Quora has more queries but few failures. A positive result shows a signal, not a theory of when routing works.",
 
-  "amendments": []
+  "amendments": [
+    {
+      "date": "2026-12-21",
+      "when": "Before any cosine, D feature or Stage-1 quantity was computed.",
+      "change": "Clarifications of features.D, no change of design. (1) Queries are encoded WITH BGE's retrieval instruction prefix ('Represent this sentence for searching relevant passages: '), as src/retrieval/dense_index.py does for dense retrieval; the cached results/*/embed.npy query vectors were encoded without it (they serve the B2 kNN baseline) and are not used for D. (2) Document vectors: NQ from data/nq_dense_embeddings.f16 and TripClick from data/dense_full_embeddings.f16 (the project's existing full-corpus bge-small indexes, document text as stored in their meta tables); ArguAna, FiQA, HotpotQA, DBPedia by encoding the union of the BM25 top-100 documents of every query in the Stage-1 frames, text = the BM25 index's stored title + text (DBPedia, whose index was deleted for disk space: title + ' ' + text streamed from the ir_datasets BEIR source, filtered to those ids). (3) Cosines are computed on the cached BM25 rankings exactly as used for Delta (ArguAna self-exclusion already applied there)."
+    }
+  ]
 }
