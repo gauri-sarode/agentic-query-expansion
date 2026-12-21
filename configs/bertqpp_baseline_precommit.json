@@ -1,0 +1,33 @@
+{
+ "name": "External selective baseline: BERT-QPP (Arabzadeh et al., CIKM 2021) for routing fixed-pool reranking",
+ "written": "2026-12-21",
+ "status": "EXPLORATORY. Committed before any baseline model is trained or scored, but after all 8 corpora's labels were read for configs/depth_signal_precommit.json. Answers the WSDM R3 request for an external selective baseline.",
+ "baselines": {
+  "BQ_perf": "BERT-QPP as published: a cross-encoder fine-tuned with MSE on [query, BM25 top-1 document] to predict the query's BM25 nDCG@10. Routes by LOWEST predicted performance (score = -prediction), i.e. a supervised QPP difficulty gate.",
+  "BQ_delta": "Same architecture and training, target Delta = nDCG@10(rerank) - nDCG@10(BM25); routes by highest predicted Delta. A benefit-targeted variant of the external architecture (the strongest fair use of it for this task)."
+ },
+ "architecture": {
+  "init": "cross-encoder/ms-marco-MiniLM-L6-v2 (the paper's reranker; deviation from bert-base-uncased for 16 GB Mac compute; regression head re-initialised, num_labels=1)",
+  "input": "query [SEP] text of the BM25 rank-1 document (self-excluded rankings as in the main study)",
+  "max_length": 256,
+  "optimizer": "AdamW lr 2e-5, weight decay 0.01, linear warmup 10% then linear decay",
+  "batch_size": 16,
+  "epochs": 2,
+  "seed": 42,
+  "target_scaling": "none",
+  "tuning": "none; no validation-based selection or early stopping; the final epoch's model is used"
+ },
+ "data": {
+  "folds": "Exactly the main study's fit/test folds: NQ and TripClick fit on validation, test on test; ArguAna, FiQA, HotpotQA fit on train+val, test on test; DBPedia and SCIDOCS 5-fold cross-fit (same fold assignments); Quora fit on dev, test on test.",
+  "document_text": "BM25 SQLite index of each corpus (NQ: data/nq_bm25.sqlite3); DBPedia streamed from the ir_datasets source (index deleted)."
+ },
+ "comparisons": {
+  "primary_family": "Mono_cheapD - BQ_delta, budget-averaged routing gain (b in {10,25,50,75}%), paired bootstrap 10,000 resamples seed 42, Holm over the 8 corpora.",
+  "secondary": ["Mono_cheapD - BQ_perf", "BQ_delta - random", "BQ_perf - random", "BQ_delta - Mono_cheap"],
+  "descriptive": ["gap closure", "helped AUC", "reachability AUC among failing", "inference latency per query (median over the same 50 fit queries used for probe_20 timing, batch 1, after warm-up, including top-1 text fetch)"],
+  "Mono_cheapD_and_others": "scores re-fit exactly as in scripts/87 (Stage 1 corpora) and scripts/89 (Stage 2 corpora); deterministic, so identical to the reported values"
+ },
+ "predictions": "Mono_cheapD >= BQ_delta on most corpora at a fraction of the cost; BQ_perf near or below random (it targets difficulty, like S).",
+ "reporting": "All comparisons reported, labelled exploratory, in the per-corpus summary table. Aggregates only; TripClick per-query values and models never committed.",
+ "outputs": {"predictions": "results/bertqpp/{corpus}.json (local)", "aggregates": "docs/bertqpp_baseline.json"}
+}
