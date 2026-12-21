@@ -1,0 +1,43 @@
+{
+ "files_sha256": {
+  "configs/depth_signal_stage2_split.json": "1a9d537c2b5b1309a6e0c3d7e1033351dc2ec53ee55f21cdd2f87036355c9fbd",
+  "results/scidocs/bm25.json": "d4927131b013a10e600a31a968aa987889a44abaa377ee47d1731548b2d407cd",
+  "results/scidocs/rerank.json": "f45f3d8946e2c2b3bf22e227dcafe8b1528ca01768c410eb35932d9ab89e37dc",
+  "results/scidocs/telemetry.json": "9dd4209335f830d5e15fe369cb9650a2ec8ee408eb8321dbb48654a8aed43be6",
+  "results/quora/bm25.json": "d73b6abe64825f180d6123ccab888cf40a07619caa42b231d900d3f753605031",
+  "results/quora/rerank.json": "19d0e72754b8a9aeebf66cdad8b1a2dc63fb41a2c03d35840dd2b4c70b49eb6f",
+  "results/quora/telemetry.json": "f050317ef329f215cdc28d1d0a606a729603c68f3eb6d9b3e6aaac8dcc28f1d4",
+  "results/depth_signal/scidocs_cos.json": "ea2628db79d766c027978e846aed560ac62a31a697f9ce00e6e587c3ccefa623",
+  "results/depth_signal/quora_cos.json": "b570b3758a6d54a304fdbfaa8e00a3a311ccba31b4e11e9a698b32362ca1e62f"
+ },
+ "self_id_in_ranking": {
+  "scidocs": 0,
+  "quora": 0
+ },
+ "telemetry_same_ranking": {
+  "scidocs": 1.0,
+  "quora": 1.0
+ },
+ "probe_20_s": {
+  "scidocs": {
+   "median": 0.1327633964829147,
+   "p95": 0.1659806769690476
+  },
+  "quora": {
+   "median": 0.022491333074867725,
+   "p95": 0.03055845242924988
+  }
+ },
+ "n": {
+  "scidocs": {
+   "bm25": 1000,
+   "rerank": 1000,
+   "telemetry": 1000
+  },
+  "quora": {
+   "bm25": 15000,
+   "rerank": 15000,
+   "telemetry": 15000
+  }
+ }
+}
