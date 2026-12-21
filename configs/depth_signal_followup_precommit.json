@@ -1,0 +1,23 @@
+{
+ "name": "Depth-signal follow-up analyses for the SIGIR paper (EXPLORATORY)",
+ "written": "2026-12-21",
+ "status": "EXPLORATORY. Committed before computing; all 8 corpora's labels have already been read (configs/depth_signal_precommit.json Stages 1-2). Same folds, models (fixed LightGBM config), routing and bootstrap as scripts/87 and 89.",
+ "analyses": {
+  "A_budget_curves": "Routing gain at b = 0.05..1.00 (step 0.05) and at b in {10,25,50,75}% for oracle, random, S, Probe20, Mono_cheap, Mono_cheapD, BQ_delta; descriptive, figure on NQ, HotpotQA, SCIDOCS, Quora (chosen now: largest dev corpora with and without possible exposure, plus both confirmation corpora).",
+  "B_feature_group_ablation": {
+   "groups": {"Dreach": ["D2", "D3", "D4", "D7"], "Dagree": ["D1", "D5", "D6", "D8"]},
+   "routers": ["Mono_cheapDreach = CHEAP + Dreach", "Mono_cheapDagree = CHEAP + Dagree"],
+   "contrasts": ["Mono_cheapDreach - Mono_cheap", "Mono_cheapDagree - Mono_cheap", "Mono_cheapDreach - Mono_cheapDagree"],
+   "also": "reachability AUC among failing queries for each router",
+   "prediction": "On the corpora where Mono_cheapD - Mono_cheap > 0, Dreach alone recovers at least half of the full-D gain and exceeds Dagree on most of them, and raises reachability AUC more than Dagree."
+  },
+  "C_equal_compute": {
+   "definition": "Total compute per query fixed at b * c_rerank (medians reported in docs/depth_signal_stage{1,2}.json; probe_20 for Stage 2 from the audit). A router whose signal costs c_x per query for every query reranks floor(max(0, b - c_x/c_rerank) * n) queries. Probe20's 20 cross-encoder scores are reused, so a full rerank after the probe costs c_rerank - c_probe: Probe20 reranks floor(max(0, (b - c_probe/c_rerank) / (1 - c_probe/c_rerank)) * n). Mono_cheap is free (c_x = 0). Non-reranked queries keep the BM25 ranking for every router.",
+   "budgets": [0.10, 0.25, 0.50, 0.75],
+   "contrasts": ["Mono_cheapD - Probe20", "Mono_cheapD - Mono_cheap"],
+   "inference": "paired bootstrap 10,000 resamples seed 42 on the budget-averaged equal-compute gain; nominal intervals"
+  },
+  "D_harm": "Share of selected queries harmed (Delta < 0) at each budget for Mono_cheap, Mono_cheapD, S: already in docs/depth_signal_stage{1,2}.json, reported as is."
+ },
+ "outputs": {"aggregates": "docs/depth_signal_followup.json"}
+}
