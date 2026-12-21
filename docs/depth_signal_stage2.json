@@ -1,0 +1,488 @@
+{
+ "_note": "CONFIRMATORY Stage 2 of configs/depth_signal_precommit.json; single pass after docs/depth_signal_stage2_audit.json. Fixed-pool reranking. Aggregates only.",
+ "prediction": "positive on SCIDOCS; no significant difference on Quora (fixed 2026-12-21)",
+ "scidocs": {
+  "n_test": 1000,
+  "failure_rate": 0.513,
+  "reachable_among_failing": 0.5478,
+  "mean_delta": 0.0114,
+  "G_oracle": 0.0357,
+  "routing_gain": {
+   "Mono_cheap": 0.0045,
+   "Mono_cheapD": 0.0073,
+   "Mono_full": 0.0048,
+   "Mono_fullD": 0.0062,
+   "Mono_D": 0.004,
+   "Probe20": 0.0071,
+   "S": 0.0063,
+   "random": 0.0046
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0028,
+    "ci": [
+     0.0003,
+     0.0052
+    ],
+    "p": 0.0284
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.0014,
+    "ci": [
+     -0.0008,
+     0.0035
+    ],
+    "p": 0.215
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.0009,
+    "ci": [
+     -0.0024,
+     0.0041
+    ],
+    "p": 0.6138
+   },
+   "Mono_D - random": {
+    "estimate": -0.0006,
+    "ci": [
+     -0.0031,
+     0.0019
+    ],
+    "p": 0.6156
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": 0.0001,
+    "ci": [
+     -0.0032,
+     0.0033
+    ],
+    "p": 0.924
+   },
+   "Mono_cheap - random": {
+    "estimate": -0.0,
+    "ci": [
+     -0.0024,
+     0.0023
+    ],
+    "p": 0.9772
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.0027,
+    "ci": [
+     -0.0,
+     0.0053
+    ],
+    "p": 0.0506
+   },
+   "Mono_full - random": {
+    "estimate": 0.0003,
+    "ci": [
+     -0.0022,
+     0.0028
+    ],
+    "p": 0.8066
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0016,
+    "ci": [
+     -0.0009,
+     0.0042
+    ],
+    "p": 0.2146
+   },
+   "Probe20 - random": {
+    "estimate": 0.0026,
+    "ci": [
+     0.0001,
+     0.005
+    ],
+    "p": 0.045
+   },
+   "S - random": {
+    "estimate": 0.0018,
+    "ci": [
+     -0.0005,
+     0.0041
+    ],
+    "p": 0.134
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": -0.0013,
+    "ci": [
+     -0.0744,
+     0.0747
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.0873,
+    "ci": [
+     -0.0052,
+     0.1662
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.0082,
+    "ci": [
+     -0.0705,
+     0.0899
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.0527,
+    "ci": [
+     -0.0314,
+     0.1351
+    ]
+   },
+   "Mono_D": {
+    "estimate": -0.0182,
+    "ci": [
+     -0.1002,
+     0.0561
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.0832,
+    "ci": [
+     -0.0004,
+     0.1598
+    ]
+   },
+   "S": {
+    "estimate": 0.0572,
+    "ci": [
+     -0.0224,
+     0.1307
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.5005,
+   "Mono_cheapD": 0.529,
+   "Mono_full": 0.512,
+   "Mono_fullD": 0.5226,
+   "Mono_D": 0.4968,
+   "Probe20": 0.5415,
+   "S": 0.442
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.0016,
+   "Mono_cheapD": 0.0561,
+   "Mono_full": 0.0007,
+   "Mono_fullD": 0.0365,
+   "Mono_D": -0.0115,
+   "Probe20": 0.0431,
+   "S": 0.0389
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4958,
+   "Mono_cheapD": 0.5539,
+   "Mono_full": 0.5465,
+   "Mono_fullD": 0.571,
+   "Mono_D": 0.524,
+   "Probe20": 0.4972,
+   "S": 0.4007
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.2,
+    "b25": 0.212,
+    "b50": 0.242,
+    "b75": 0.2333
+   },
+   "Mono_cheapD": {
+    "b10": 0.15,
+    "b25": 0.208,
+    "b50": 0.212,
+    "b75": 0.2227
+   },
+   "S": {
+    "b10": 0.12,
+    "b25": 0.14,
+    "b50": 0.176,
+    "b75": 0.2093
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0562,
+   "D2": 0.05,
+   "D3": 0.0762,
+   "D4": 0.0042,
+   "D5": 0.0583,
+   "D6": 0.0555,
+   "D7": 0.038,
+   "D8": 0.0297
+  },
+  "D_univariate_spearman_delta": {
+   "D1": -0.0458,
+   "D2": 0.0163,
+   "D3": 0.0643,
+   "D4": 0.0669,
+   "D5": 0.0983,
+   "D6": -0.0369,
+   "D7": 0.0592,
+   "D8": -0.1181
+  },
+  "latency": {
+   "query_encode_median_s": 0.007,
+   "query_encode_p95_s": 0.0117,
+   "probe_20_median_s": 0.1328,
+   "rerank_median_s": 0.7433,
+   "telemetry_median_s": 0.0287
+  }
+ },
+ "quora": {
+  "n_test": 10000,
+  "failure_rate": 0.0592,
+  "reachable_among_failing": 0.8243,
+  "mean_delta": 0.0312,
+  "G_oracle": 0.0752,
+  "routing_gain": {
+   "Mono_cheap": 0.0255,
+   "Mono_cheapD": 0.0391,
+   "Mono_full": 0.0279,
+   "Mono_fullD": 0.039,
+   "Mono_D": 0.0376,
+   "Probe20": 0.0344,
+   "S": 0.0242,
+   "random": 0.0125
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0136,
+    "ci": [
+     0.0115,
+     0.0156
+    ],
+    "p": 0.0001
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.0111,
+    "ci": [
+     0.0092,
+     0.0129
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.0149,
+    "ci": [
+     0.0128,
+     0.0168
+    ],
+    "p": 0.0001
+   },
+   "Mono_D - random": {
+    "estimate": 0.0251,
+    "ci": [
+     0.023,
+     0.027
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": 0.0047,
+    "ci": [
+     0.0024,
+     0.0069
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheap - random": {
+    "estimate": 0.013,
+    "ci": [
+     0.0111,
+     0.0149
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.0266,
+    "ci": [
+     0.0245,
+     0.0286
+    ],
+    "p": 0.0001
+   },
+   "Mono_full - random": {
+    "estimate": 0.0154,
+    "ci": [
+     0.0135,
+     0.0174
+    ],
+    "p": 0.0001
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0265,
+    "ci": [
+     0.0245,
+     0.0286
+    ],
+    "p": 0.0001
+   },
+   "Probe20 - random": {
+    "estimate": 0.0219,
+    "ci": [
+     0.0198,
+     0.024
+    ],
+    "p": 0.0001
+   },
+   "S - random": {
+    "estimate": 0.0117,
+    "ci": [
+     0.01,
+     0.0134
+    ],
+    "p": 0.0001
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.2077,
+    "ci": [
+     0.1793,
+     0.2355
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.4244,
+    "ci": [
+     0.3941,
+     0.4508
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.2462,
+    "ci": [
+     0.2175,
+     0.2742
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.4232,
+    "ci": [
+     0.3941,
+     0.4498
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.4004,
+    "ci": [
+     0.3719,
+     0.4264
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.3497,
+    "ci": [
+     0.3166,
+     0.3805
+    ]
+   },
+   "S": {
+    "estimate": 0.1869,
+    "ci": [
+     0.1606,
+     0.2122
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.6817,
+   "Mono_cheapD": 0.7307,
+   "Mono_full": 0.6742,
+   "Mono_fullD": 0.7327,
+   "Mono_D": 0.7264,
+   "Probe20": 0.654,
+   "S": 0.7323
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.1412,
+   "Mono_cheapD": 0.2803,
+   "Mono_full": 0.1584,
+   "Mono_fullD": 0.2788,
+   "Mono_D": 0.2586,
+   "Probe20": 0.2433,
+   "S": 0.1269
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4531,
+   "Mono_cheapD": 0.5367,
+   "Mono_full": 0.4223,
+   "Mono_fullD": 0.5353,
+   "Mono_D": 0.5809,
+   "Probe20": 0.4096,
+   "S": 0.3988
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.252,
+    "b25": 0.2404,
+    "b50": 0.2118,
+    "b75": 0.1619
+   },
+   "Mono_cheapD": {
+    "b10": 0.164,
+    "b25": 0.2156,
+    "b50": 0.155,
+    "b75": 0.1359
+   },
+   "S": {
+    "b10": 0.229,
+    "b25": 0.2508,
+    "b50": 0.234,
+    "b75": 0.2036
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0448,
+   "D2": 0.0741,
+   "D3": 0.1512,
+   "D4": 0.0152,
+   "D5": 0.0373,
+   "D6": 0.0375,
+   "D7": 0.1843,
+   "D8": 0.0238
+  },
+  "D_univariate_spearman_delta": {
+   "D1": -0.1243,
+   "D2": 0.0201,
+   "D3": 0.0851,
+   "D4": 0.1548,
+   "D5": 0.0603,
+   "D6": -0.03,
+   "D7": 0.2927,
+   "D8": -0.0665
+  },
+  "latency": {
+   "query_encode_median_s": 0.0066,
+   "query_encode_p95_s": 0.0111,
+   "probe_20_median_s": 0.0225,
+   "rerank_median_s": 0.0959,
+   "telemetry_median_s": 0.2355
+  }
+ },
+ "primary_holm": {
+  "quora": {
+   "p": 0.0001,
+   "p_holm": 0.0002,
+   "reject": true
+  },
+  "scidocs": {
+   "p": 0.0284,
+   "p_holm": 0.0284,
+   "reject": true
+  }
+ },
+ "decision_rule": {
+  "confirmed_on": [
+   "scidocs",
+   "quora"
+  ],
+  "positive_on_both": true,
+  "constructive_framing": true
+ }
+}
