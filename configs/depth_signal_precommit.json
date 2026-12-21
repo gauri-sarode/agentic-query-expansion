@@ -5,14 +5,12 @@
   "motivation": "WSDM 2027 reviews (rejected): the benefit predictors that should replace failure routing are weak (helped AUC <= 0.58). The exploratory actionability analysis (configs/actionability_protocol.json, scripts/81) found that factorising benefit through reachability adds nothing over a matched single model (RCBR_full - Mono_full null on all six corpora), but that deep BM25 score-list features do add signal (Mono_full > Mono_base). The open question is therefore the SIGNAL, not the model form: is there a cheap pre-action signal about whether a relevant document sits below the top ten that the BM25 score list cannot see? A second, independent ranking of the same top-100 pool is the natural candidate. The cross-encoder tail probe is NOT new (scripts/60 probe_20 already scores BM25 ranks 1-20, with argmax position and max - first) and is included only as a reference.",
   "question": "For fixed-pool cross-encoder reranking of the BM25 top 100, does adding dense-agreement-at-depth features (D) to a single pre-action benefit model improve budget-averaged routing gain over the same model without them?",
   "scope": "Reranking only (the project's MiniLM cross-encoder over the BM25 top 100; reranked top 50 lead, remaining BM25 order follows; unchanged). PRF and LLM QE are excluded from all primary tests; PRF on Stage-1 corpora is descriptive only.",
-
   "labels": {
     "delta": "Delta(q) = nDCG@10(rerank) - nDCG@10(BM25).",
     "failure": "F = 1[nDCG@10(BM25) = 0].",
     "reachable": "R = F and a judged-relevant (grade > 0) document at BM25 ranks 11-100 (as configs/actionability_protocol.json).",
     "helped": "Delta > 1e-9; harmed: Delta < -1e-9."
   },
-
   "features": {
     "cheap": "Exactly configs/actionability_protocol.json 'cheap': top_score, score_margin, score_entropy, NQC, query length, plus the 10 'deep' BM25 score-list features (s_11/s_1, s_20/s_1, s_50/s_1, s_100/s_1, mean(s_1..10)/s_1, mean(s_11..100)/s_1, std(s_11..100)/s_1, (s_10 - s_11)/s_1, (s_11 - s_100)/s_1, n_returned). 15 features. BM25 score list and query text only.",
     "full": "configs/actionability_protocol.json 'full': the 10 base features (8 t0 telemetry, NQC, query length) + 'deep'. 20 features. Requires the t0 telemetry (about 1.5-2.8 s per query).",
@@ -33,7 +31,6 @@
     },
     "probe_ref": "scripts/60 probe_features at k = 20 (cross-encoder on BM25 ranks 1-20). Reference only; its cost is the measured probe_20 latency."
   },
-
   "models": {
     "learner": "LightGBM regression of Delta, the single fixed configuration of configs/actionability_protocol.json (n_estimators 200, learning_rate 0.05, num_leaves 15, min_child_samples 20, subsample 0.8 freq 1, colsample_bytree 0.8, random_state 42). No tuning on any corpus.",
     "policies": {
@@ -48,21 +45,18 @@
       "oracle": "top b by realised Delta (positive part); diagnostic, not a policy"
     }
   },
-
   "evaluation": {
     "routing_gain": "For each b in {10, 25, 50, 75}%: sum of realised Delta over the top floor(b n) test queries by the policy's score, divided by n. Budget-averaged routing gain G = mean over the four b. Ties in a policy score broken by sha256(query_id + ':42').",
     "gap_closure": "(G_policy - G_random) / (G_oracle - G_random), reported with its bootstrap CI.",
     "also": "helped AUC; Spearman(score, Delta); AUC of each score for R among failing test queries; harm rate among selected queries at each b.",
     "inference": "Paired bootstrap over test queries, 10,000 resamples, seed 42, re-selecting the top floor(b n) inside each resample; two-sided p from the bootstrap distribution of the paired difference (as scripts/81)."
   },
-
   "stage1": {
     "role": "EXPLORATORY feasibility check and kill switch, on the six inspected corpora with their existing splits and fitting data (NQ, TripClick TAIL: fit on validation; ArguAna, FiQA, HotpotQA: fit on train + validation; DBPedia: 5-fold cross-fitting with the scripts/76 folds). Test queries never enter fitting.",
     "statistic": "Per corpus: G(Mono_cheapD) - G(Mono_cheap), with CI. Secondary: G(Mono_fullD) - G(Mono_full); G(Mono_cheapD) - G(S); G(Mono_D) - G(random); G(Mono_cheapD) - G(Probe20) at their respective costs.",
     "kill_rule": "Proceed to Stage 2 only if G(Mono_cheapD) - G(Mono_cheap) >= +0.005 on at least 3 of the 6 corpora AND is not below -0.005 on any corpus. The rule uses point estimates (Stage 1 is underpowered and exploratory). Otherwise Stage 2 is not run, D is reported as a null in the paper, and the submission plan falls back as recorded in 'decision'.",
     "deadline": "Stage-1 verdict recorded in this file's 'amendments' (append only) by 2026-12-31, before any Stage-2 download."
   },
-
   "stage2": {
     "role": "CONFIRMATORY, run only if Stage 1 passes. Every model, feature and setting is the Stage-1 one; nothing is changed after Stage 1 except what the kill rule decides.",
     "corpora": {
@@ -86,13 +80,11 @@
       "SHA256 of every cached ranking and of the split/fold manifest, recorded before test labels are read"
     ]
   },
-
   "decision": {
     "date": "2027-01-08",
     "rule": "SIGIR 2027 full paper (abstract 2027-01-14, paper 2027-01-21) framed around a constructive benefit router IF Stage 2 confirms on at least one corpus with positive point estimates on both. Otherwise keep the diagnostic framing and target SIGIR 2027 Perspectives or Short (2027-02-04), reporting this protocol and its null in full.",
     "note": "The decision rule is a planning commitment, not a statistical claim."
   },
-
   "descriptive": [
     "per corpus: n, failure rate, reachable rate among failing, mean Delta, oracle and random G",
     "all policies' G, gap closure, helped AUC, Spearman with Delta, R-AUC, harm among selected",
@@ -100,16 +92,19 @@
     "latency: BM25, query encoding, probe_20, full rerank (median, P95); index-time encoding cost",
     "Stage-1 PRF: G(Mono_cheapD) - G(Mono_cheap) with PRF Delta, descriptive only"
   ],
-
   "outputs": "Rounded aggregates only (no per-query values; TripClick terms): docs/depth_signal_stage1.json, docs/depth_signal_stage2.json. Scripts: scripts/86_depth_signal_features.py (cosines and D features), scripts/87_depth_signal_analysis.py (policies and tests). Both committed before Stage-2 test labels are read.",
-
   "scope_limits": "One intervention (fixed-pool reranking), one cross-encoder, one dense encoder, BM25 first stage only. SCIDOCS's 1,000 queries resolve differences of roughly 0.01 in G at best; Quora has more queries but few failures. A positive result shows a signal, not a theory of when routing works.",
-
   "amendments": [
     {
       "date": "2026-12-21",
       "when": "Before any cosine, D feature or Stage-1 quantity was computed.",
       "change": "Clarifications of features.D, no change of design. (1) Queries are encoded WITH BGE's retrieval instruction prefix ('Represent this sentence for searching relevant passages: '), as src/retrieval/dense_index.py does for dense retrieval; the cached results/*/embed.npy query vectors were encoded without it (they serve the B2 kNN baseline) and are not used for D. (2) Document vectors: NQ from data/nq_dense_embeddings.f16 and TripClick from data/dense_full_embeddings.f16 (the project's existing full-corpus bge-small indexes, document text as stored in their meta tables); ArguAna, FiQA, HotpotQA, DBPedia by encoding the union of the BM25 top-100 documents of every query in the Stage-1 frames, text = the BM25 index's stored title + text (DBPedia, whose index was deleted for disk space: title + ' ' + text streamed from the ir_datasets BEIR source, filtered to those ids). (3) Cosines are computed on the cached BM25 rankings exactly as used for Delta (ArguAna self-exclusion already applied there)."
+    },
+    {
+      "date": "2026-12-21",
+      "when": "After Stage 1 was computed (docs/depth_signal_stage1.json, scripts/87 at 01c59be); before any Stage-2 download.",
+      "stage1_verdict": "PROCEED to Stage 2. G(Mono_cheapD) - G(Mono_cheap): NQ +0.0125, TripClick -0.0000, ArguAna +0.0114, FiQA +0.0125, DBPedia +0.0059, HotpotQA +0.0092 (5 of 6 >= +0.005; minimum -0.0000 >= -0.005). Exploratory; reused test sets.",
+      "caveat_recorded_before_stage2": "bge-small-en-v1.5's fine-tuning data is not fully documented on its model card; BGE's published fine-tuning mixtures include MS MARCO, NQ and HotpotQA and reportedly Quora. Stage-1 gains on NQ and HotpotQA, and any Stage-2 gain on Quora, may partly reflect the encoder having been trained on that task's data. SCIDOCS is the cleaner confirmatory test of the two. The design, primary family and predictions are NOT changed; the paper will state this caveat and report the training-data status as far as it can be verified from BAAI's own documentation."
     }
   ]
 }

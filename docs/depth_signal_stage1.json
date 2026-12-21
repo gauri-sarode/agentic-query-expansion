@@ -1,0 +1,1433 @@
+{
+ "_note": "EXPLORATORY Stage 1 of configs/depth_signal_precommit.json (committed before computing). Fixed-pool reranking. Aggregates only.",
+ "nq": {
+  "n_test": 2052,
+  "failure_rate": 0.4907,
+  "reachable_among_failing": 0.5541,
+  "mean_delta": 0.2251,
+  "G_oracle": 0.1931,
+  "routing_gain": {
+   "Mono_cheap": 0.1035,
+   "Mono_cheapD": 0.1161,
+   "Mono_full": 0.1019,
+   "Mono_fullD": 0.1161,
+   "Mono_D": 0.1129,
+   "Probe20": 0.123,
+   "S": 0.0921,
+   "random": 0.09
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0125,
+    "ci": [
+     0.0077,
+     0.0181
+    ],
+    "p": 0.0001
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.0142,
+    "ci": [
+     0.0093,
+     0.0192
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.024,
+    "ci": [
+     0.017,
+     0.0314
+    ],
+    "p": 0.0001
+   },
+   "Mono_D - random": {
+    "estimate": 0.0229,
+    "ci": [
+     0.0179,
+     0.0282
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": -0.0069,
+    "ci": [
+     -0.0126,
+     -0.0009
+    ],
+    "p": 0.0242
+   },
+   "Mono_cheap - random": {
+    "estimate": 0.0135,
+    "ci": [
+     0.0083,
+     0.0181
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.026,
+    "ci": [
+     0.0209,
+     0.0312
+    ],
+    "p": 0.0001
+   },
+   "Mono_full - random": {
+    "estimate": 0.0119,
+    "ci": [
+     0.0067,
+     0.0167
+    ],
+    "p": 0.0001
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0261,
+    "ci": [
+     0.0207,
+     0.0311
+    ],
+    "p": 0.0001
+   },
+   "Probe20 - random": {
+    "estimate": 0.033,
+    "ci": [
+     0.0281,
+     0.0377
+    ],
+    "p": 0.0001
+   },
+   "S - random": {
+    "estimate": 0.0021,
+    "ci": [
+     -0.0028,
+     0.0067
+    ],
+    "p": 0.4282
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.1313,
+    "ci": [
+     0.0827,
+     0.1779
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.2528,
+    "ci": [
+     0.2045,
+     0.301
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.1152,
+    "ci": [
+     0.0652,
+     0.1637
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.2528,
+    "ci": [
+     0.2032,
+     0.3002
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.2221,
+    "ci": [
+     0.1771,
+     0.2705
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.3198,
+    "ci": [
+     0.275,
+     0.3626
+    ]
+   },
+   "S": {
+    "estimate": 0.0202,
+    "ci": [
+     -0.0273,
+     0.0642
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.575,
+   "Mono_cheapD": 0.6196,
+   "Mono_full": 0.5703,
+   "Mono_fullD": 0.6207,
+   "Mono_D": 0.6163,
+   "Probe20": 0.6622,
+   "S": 0.4814
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.132,
+   "Mono_cheapD": 0.2247,
+   "Mono_full": 0.1171,
+   "Mono_fullD": 0.224,
+   "Mono_D": 0.2045,
+   "Probe20": 0.293,
+   "S": 0.0185
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5694,
+   "Mono_cheapD": 0.6332,
+   "Mono_full": 0.5679,
+   "Mono_fullD": 0.6398,
+   "Mono_D": 0.6216,
+   "Probe20": 0.6216,
+   "S": 0.3477
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.0829,
+    "b25": 0.0819,
+    "b50": 0.0887,
+    "b75": 0.0962
+   },
+   "Mono_cheapD": {
+    "b10": 0.0878,
+    "b25": 0.1014,
+    "b50": 0.0945,
+    "b75": 0.0975
+   },
+   "S": {
+    "b10": 0.0195,
+    "b25": 0.0487,
+    "b50": 0.077,
+    "b75": 0.0838
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0499,
+   "D2": 0.0854,
+   "D3": 0.1149,
+   "D4": 0.0152,
+   "D5": 0.0625,
+   "D6": 0.051,
+   "D7": 0.0714,
+   "D8": 0.0072
+  },
+  "D_univariate_spearman_delta": {
+   "D1": 0.0259,
+   "D2": 0.1771,
+   "D3": 0.114,
+   "D4": 0.0943,
+   "D5": 0.0403,
+   "D6": 0.0517,
+   "D7": 0.1495,
+   "D8": -0.0507
+  },
+  "latency": {
+   "query_encode_median_s": 0.0073,
+   "query_encode_p95_s": 0.0087,
+   "probe_20_median_s": 0.1008,
+   "rerank_median_s": 0.4796
+  },
+  "cost_at_b50_s": {
+   "Mono_cheap": 0.2398,
+   "Mono_cheapD": 0.2472,
+   "Probe20": 0.3407
+  }
+ },
+ "tripclick": {
+  "n_test": 1175,
+  "failure_rate": 0.4502,
+  "reachable_among_failing": 0.5841,
+  "mean_delta": -0.0278,
+  "G_oracle": 0.0582,
+  "routing_gain": {
+   "Mono_cheap": -0.0118,
+   "Mono_cheapD": -0.0118,
+   "Mono_full": -0.011,
+   "Mono_fullD": -0.0124,
+   "Mono_D": -0.009,
+   "Probe20": -0.0077,
+   "S": -0.0093,
+   "random": -0.0111
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": -0.0,
+    "ci": [
+     -0.0052,
+     0.0048
+    ],
+    "p": 0.9588
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": -0.0014,
+    "ci": [
+     -0.0059,
+     0.0038
+    ],
+    "p": 0.707
+   },
+   "Mono_cheapD - S": {
+    "estimate": -0.0024,
+    "ci": [
+     -0.0089,
+     0.0033
+    ],
+    "p": 0.384
+   },
+   "Mono_D - random": {
+    "estimate": 0.0021,
+    "ci": [
+     -0.0025,
+     0.0068
+    ],
+    "p": 0.3572
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": -0.004,
+    "ci": [
+     -0.01,
+     0.0022
+    ],
+    "p": 0.2138
+   },
+   "Mono_cheap - random": {
+    "estimate": -0.0007,
+    "ci": [
+     -0.0052,
+     0.0042
+    ],
+    "p": 0.8632
+   },
+   "Mono_cheapD - random": {
+    "estimate": -0.0007,
+    "ci": [
+     -0.0053,
+     0.0041
+    ],
+    "p": 0.8138
+   },
+   "Mono_full - random": {
+    "estimate": 0.0001,
+    "ci": [
+     -0.0048,
+     0.005
+    ],
+    "p": 0.9586
+   },
+   "Mono_fullD - random": {
+    "estimate": -0.0013,
+    "ci": [
+     -0.0055,
+     0.0036
+    ],
+    "p": 0.7086
+   },
+   "Probe20 - random": {
+    "estimate": 0.0034,
+    "ci": [
+     -0.0019,
+     0.0085
+    ],
+    "p": 0.206
+   },
+   "S - random": {
+    "estimate": 0.0018,
+    "ci": [
+     -0.0028,
+     0.007
+    ],
+    "p": 0.3952
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": -0.0095,
+    "ci": [
+     -0.0738,
+     0.0607
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": -0.0096,
+    "ci": [
+     -0.0757,
+     0.0598
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.0014,
+    "ci": [
+     -0.0691,
+     0.0722
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": -0.019,
+    "ci": [
+     -0.0785,
+     0.0526
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.0307,
+    "ci": [
+     -0.0348,
+     0.1025
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.0488,
+    "ci": [
+     -0.0258,
+     0.1211
+    ]
+   },
+   "S": {
+    "estimate": 0.0254,
+    "ci": [
+     -0.0399,
+     0.1021
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.4795,
+   "Mono_cheapD": 0.4714,
+   "Mono_full": 0.4925,
+   "Mono_fullD": 0.4937,
+   "Mono_D": 0.4995,
+   "Probe20": 0.5185,
+   "S": 0.4668
+  },
+  "spearman_delta": {
+   "Mono_cheap": -0.0217,
+   "Mono_cheapD": -0.0117,
+   "Mono_full": 0.0029,
+   "Mono_fullD": 0.0089,
+   "Mono_D": 0.0308,
+   "Probe20": 0.048,
+   "S": 0.0199
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5027,
+   "Mono_cheapD": 0.5264,
+   "Mono_full": 0.4737,
+   "Mono_fullD": 0.5125,
+   "Mono_D": 0.5017,
+   "Probe20": 0.4556,
+   "S": 0.4464
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.3504,
+    "b25": 0.3106,
+    "b50": 0.3254,
+    "b75": 0.311
+   },
+   "Mono_cheapD": {
+    "b10": 0.2991,
+    "b25": 0.2799,
+    "b50": 0.3083,
+    "b75": 0.3099
+   },
+   "S": {
+    "b10": 0.188,
+    "b25": 0.2355,
+    "b50": 0.2709,
+    "b75": 0.3087
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0481,
+   "D2": 0.0501,
+   "D3": 0.0757,
+   "D4": 0.0132,
+   "D5": 0.0768,
+   "D6": 0.0824,
+   "D7": 0.0409,
+   "D8": 0.0185
+  },
+  "D_univariate_spearman_delta": {
+   "D1": -0.0018,
+   "D2": -0.0111,
+   "D3": -0.0119,
+   "D4": 0.0177,
+   "D5": 0.012,
+   "D6": -0.0396,
+   "D7": 0.0034,
+   "D8": -0.0246
+  },
+  "latency": {
+   "query_encode_median_s": 0.0083,
+   "query_encode_p95_s": 0.0181,
+   "probe_20_median_s": 0.2094,
+   "rerank_median_s": 1.1136
+  },
+  "cost_at_b50_s": {
+   "Mono_cheap": 0.5568,
+   "Mono_cheapD": 0.5651,
+   "Probe20": 0.7661
+  }
+ },
+ "arguana": {
+  "n_test": 430,
+  "failure_rate": 0.214,
+  "reachable_among_failing": 0.8261,
+  "mean_delta": -0.0711,
+  "G_oracle": 0.0911,
+  "routing_gain": {
+   "Mono_cheap": -0.0237,
+   "Mono_cheapD": -0.0124,
+   "Mono_full": -0.0191,
+   "Mono_fullD": -0.0161,
+   "Mono_D": -0.0084,
+   "Probe20": -0.0243,
+   "S": -0.033,
+   "random": -0.0285
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0114,
+    "ci": [
+     -0.0018,
+     0.0213
+    ],
+    "p": 0.0962
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.0029,
+    "ci": [
+     -0.0086,
+     0.0164
+    ],
+    "p": 0.537
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.0207,
+    "ci": [
+     0.0009,
+     0.0359
+    ],
+    "p": 0.0364
+   },
+   "Mono_D - random": {
+    "estimate": 0.0201,
+    "ci": [
+     0.0083,
+     0.0314
+    ],
+    "p": 0.0004
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": 0.0119,
+    "ci": [
+     -0.0039,
+     0.0248
+    ],
+    "p": 0.1472
+   },
+   "Mono_cheap - random": {
+    "estimate": 0.0047,
+    "ci": [
+     -0.0066,
+     0.0177
+    ],
+    "p": 0.3804
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.0161,
+    "ci": [
+     0.0039,
+     0.0266
+    ],
+    "p": 0.0086
+   },
+   "Mono_full - random": {
+    "estimate": 0.0094,
+    "ci": [
+     -0.0022,
+     0.0203
+    ],
+    "p": 0.1114
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0123,
+    "ci": [
+     0.0014,
+     0.0245
+    ],
+    "p": 0.0256
+   },
+   "Probe20 - random": {
+    "estimate": 0.0042,
+    "ci": [
+     -0.0076,
+     0.0172
+    ],
+    "p": 0.4536
+   },
+   "S - random": {
+    "estimate": -0.0046,
+    "ci": [
+     -0.0145,
+     0.0083
+    ],
+    "p": 0.6112
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.0397,
+    "ci": [
+     -0.0554,
+     0.1505
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.1347,
+    "ci": [
+     0.0337,
+     0.2222
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.0786,
+    "ci": [
+     -0.0174,
+     0.1659
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.1031,
+    "ci": [
+     0.0112,
+     0.2023
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.168,
+    "ci": [
+     0.0733,
+     0.2574
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.035,
+    "ci": [
+     -0.0675,
+     0.1511
+    ]
+   },
+   "S": {
+    "estimate": -0.0383,
+    "ci": [
+     -0.1236,
+     0.0675
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.4941,
+   "Mono_cheapD": 0.5515,
+   "Mono_full": 0.5001,
+   "Mono_fullD": 0.544,
+   "Mono_D": 0.5638,
+   "Probe20": 0.4872,
+   "S": 0.4329
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.058,
+   "Mono_cheapD": 0.1331,
+   "Mono_full": 0.0804,
+   "Mono_fullD": 0.1082,
+   "Mono_D": 0.1432,
+   "Probe20": 0.0577,
+   "S": -0.0461
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4531,
+   "Mono_cheapD": 0.4572,
+   "Mono_full": 0.3627,
+   "Mono_fullD": 0.4646,
+   "Mono_D": 0.5329,
+   "Probe20": 0.3775,
+   "S": 0.2738
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.3256,
+    "b25": 0.3364,
+    "b50": 0.3674,
+    "b75": 0.4099
+   },
+   "Mono_cheapD": {
+    "b10": 0.2326,
+    "b25": 0.2897,
+    "b50": 0.3814,
+    "b75": 0.3944
+   },
+   "S": {
+    "b10": 0.4186,
+    "b25": 0.3832,
+    "b50": 0.414,
+    "b75": 0.4286
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.059,
+   "D2": 0.0732,
+   "D3": 0.0672,
+   "D4": 0.0017,
+   "D5": 0.0542,
+   "D6": 0.0486,
+   "D7": 0.057,
+   "D8": 0.0179
+  },
+  "D_univariate_spearman_delta": {
+   "D1": -0.0251,
+   "D2": 0.0109,
+   "D3": 0.0327,
+   "D4": 0.1058,
+   "D5": -0.0034,
+   "D6": -0.0746,
+   "D7": 0.1121,
+   "D8": -0.0576
+  },
+  "latency": {
+   "query_encode_median_s": 0.0208,
+   "query_encode_p95_s": 0.0337,
+   "probe_20_median_s": 0.2624,
+   "rerank_median_s": 1.2635
+  },
+  "cost_at_b50_s": {
+   "Mono_cheap": 0.6318,
+   "Mono_cheapD": 0.6525,
+   "Probe20": 0.8941
+  }
+ },
+ "fiqa": {
+  "n_test": 648,
+  "failure_rate": 0.5123,
+  "reachable_among_failing": 0.509,
+  "mean_delta": 0.1001,
+  "G_oracle": 0.1031,
+  "routing_gain": {
+   "Mono_cheap": 0.0428,
+   "Mono_cheapD": 0.0554,
+   "Mono_full": 0.041,
+   "Mono_fullD": 0.0542,
+   "Mono_D": 0.0551,
+   "Probe20": 0.0472,
+   "S": 0.048,
+   "random": 0.0401
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0125,
+    "ci": [
+     0.0067,
+     0.0192
+    ],
+    "p": 0.0002
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.0133,
+    "ci": [
+     0.0067,
+     0.0188
+    ],
+    "p": 0.0002
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.0074,
+    "ci": [
+     0.0004,
+     0.0161
+    ],
+    "p": 0.0394
+   },
+   "Mono_D - random": {
+    "estimate": 0.0151,
+    "ci": [
+     0.009,
+     0.021
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": 0.0081,
+    "ci": [
+     0.0012,
+     0.016
+    ],
+    "p": 0.0222
+   },
+   "Mono_cheap - random": {
+    "estimate": 0.0028,
+    "ci": [
+     -0.003,
+     0.0087
+    ],
+    "p": 0.328
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.0153,
+    "ci": [
+     0.01,
+     0.0214
+    ],
+    "p": 0.0001
+   },
+   "Mono_full - random": {
+    "estimate": 0.0009,
+    "ci": [
+     -0.0047,
+     0.0067
+    ],
+    "p": 0.7466
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0142,
+    "ci": [
+     0.0079,
+     0.0195
+    ],
+    "p": 0.0001
+   },
+   "Probe20 - random": {
+    "estimate": 0.0072,
+    "ci": [
+     0.0008,
+     0.0136
+    ],
+    "p": 0.0286
+   },
+   "S - random": {
+    "estimate": 0.0079,
+    "ci": [
+     0.0015,
+     0.0133
+    ],
+    "p": 0.0126
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.0439,
+    "ci": [
+     -0.045,
+     0.1412
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.2428,
+    "ci": [
+     0.1588,
+     0.3275
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.0147,
+    "ci": [
+     -0.072,
+     0.1058
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.225,
+    "ci": [
+     0.1277,
+     0.2999
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.2393,
+    "ci": [
+     0.1456,
+     0.3265
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.1138,
+    "ci": [
+     0.0126,
+     0.2166
+    ]
+   },
+   "S": {
+    "estimate": 0.126,
+    "ci": [
+     0.0295,
+     0.2072
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.5281,
+   "Mono_cheapD": 0.6239,
+   "Mono_full": 0.5144,
+   "Mono_fullD": 0.6003,
+   "Mono_D": 0.606,
+   "Probe20": 0.5771,
+   "S": 0.5206
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.0445,
+   "Mono_cheapD": 0.2101,
+   "Mono_full": 0.0096,
+   "Mono_fullD": 0.1584,
+   "Mono_D": 0.1835,
+   "Probe20": 0.1075,
+   "S": 0.0984
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5397,
+   "Mono_cheapD": 0.5912,
+   "Mono_full": 0.5174,
+   "Mono_fullD": 0.5641,
+   "Mono_D": 0.5606,
+   "Probe20": 0.5079,
+   "S": 0.529
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.0938,
+    "b25": 0.0802,
+    "b50": 0.1111,
+    "b75": 0.1091
+   },
+   "Mono_cheapD": {
+    "b10": 0.0625,
+    "b25": 0.0802,
+    "b50": 0.1111,
+    "b75": 0.107
+   },
+   "S": {
+    "b10": 0.0938,
+    "b25": 0.0556,
+    "b50": 0.0741,
+    "b75": 0.0947
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0597,
+   "D2": 0.0892,
+   "D3": 0.1268,
+   "D4": 0.0124,
+   "D5": 0.0468,
+   "D6": 0.0591,
+   "D7": 0.0811,
+   "D8": 0.0168
+  },
+  "D_univariate_spearman_delta": {
+   "D1": 0.0467,
+   "D2": 0.1214,
+   "D3": 0.0524,
+   "D4": 0.0407,
+   "D5": -0.0098,
+   "D6": -0.0142,
+   "D7": 0.0922,
+   "D8": -0.0633
+  },
+  "latency": {
+   "query_encode_median_s": 0.0073,
+   "query_encode_p95_s": 0.0121,
+   "probe_20_median_s": 0.2642,
+   "rerank_median_s": 0.837
+  },
+  "cost_at_b50_s": {
+   "Mono_cheap": 0.4185,
+   "Mono_cheapD": 0.4258,
+   "Probe20": 0.6828
+  }
+ },
+ "dbpedia": {
+  "n_test": 400,
+  "failure_rate": 0.215,
+  "reachable_among_failing": 0.7093,
+  "mean_delta": 0.1346,
+  "G_oracle": 0.1069,
+  "routing_gain": {
+   "Mono_cheap": 0.0605,
+   "Mono_cheapD": 0.0663,
+   "Mono_full": 0.0617,
+   "Mono_fullD": 0.0677,
+   "Mono_D": 0.0622,
+   "Probe20": 0.0672,
+   "S": 0.0554,
+   "random": 0.0539
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0059,
+    "ci": [
+     0.0006,
+     0.0117
+    ],
+    "p": 0.0284
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.006,
+    "ci": [
+     0.0006,
+     0.012
+    ],
+    "p": 0.0286
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.011,
+    "ci": [
+     0.0031,
+     0.0191
+    ],
+    "p": 0.0066
+   },
+   "Mono_D - random": {
+    "estimate": 0.0083,
+    "ci": [
+     0.0026,
+     0.0139
+    ],
+    "p": 0.0048
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": -0.0008,
+    "ci": [
+     -0.0086,
+     0.0071
+    ],
+    "p": 0.8678
+   },
+   "Mono_cheap - random": {
+    "estimate": 0.0066,
+    "ci": [
+     0.0012,
+     0.0118
+    ],
+    "p": 0.0136
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.0125,
+    "ci": [
+     0.0066,
+     0.0185
+    ],
+    "p": 0.0001
+   },
+   "Mono_full - random": {
+    "estimate": 0.0078,
+    "ci": [
+     0.0017,
+     0.0126
+    ],
+    "p": 0.0108
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0138,
+    "ci": [
+     0.0078,
+     0.0188
+    ],
+    "p": 0.0001
+   },
+   "Probe20 - random": {
+    "estimate": 0.0133,
+    "ci": [
+     0.0075,
+     0.0192
+    ],
+    "p": 0.0001
+   },
+   "S - random": {
+    "estimate": 0.0015,
+    "ci": [
+     -0.0044,
+     0.0073
+    ],
+    "p": 0.6502
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.1245,
+    "ci": [
+     0.0274,
+     0.2299
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.2351,
+    "ci": [
+     0.1254,
+     0.351
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.1473,
+    "ci": [
+     0.0362,
+     0.2403
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.261,
+    "ci": [
+     0.1496,
+     0.3574
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.1571,
+    "ci": [
+     0.0476,
+     0.26
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.2511,
+    "ci": [
+     0.1426,
+     0.3551
+    ]
+   },
+   "S": {
+    "estimate": 0.0284,
+    "ci": [
+     -0.0804,
+     0.138
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.58,
+   "Mono_cheapD": 0.6619,
+   "Mono_full": 0.6123,
+   "Mono_fullD": 0.6707,
+   "Mono_D": 0.6245,
+   "Probe20": 0.5813,
+   "S": 0.4277
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.1612,
+   "Mono_cheapD": 0.2704,
+   "Mono_full": 0.2009,
+   "Mono_fullD": 0.2957,
+   "Mono_D": 0.1657,
+   "Probe20": 0.2049,
+   "S": 0.0178
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4564,
+   "Mono_cheapD": 0.6859,
+   "Mono_full": 0.4328,
+   "Mono_fullD": 0.6852,
+   "Mono_D": 0.6879,
+   "Probe20": 0.562,
+   "S": 0.4026
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.1,
+    "b25": 0.12,
+    "b50": 0.125,
+    "b75": 0.1233
+   },
+   "Mono_cheapD": {
+    "b10": 0.075,
+    "b25": 0.12,
+    "b50": 0.115,
+    "b75": 0.1167
+   },
+   "S": {
+    "b10": 0.15,
+    "b25": 0.14,
+    "b50": 0.145,
+    "b75": 0.1367
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0605,
+   "D2": 0.0946,
+   "D3": 0.0909,
+   "D4": 0.0185,
+   "D5": 0.0597,
+   "D6": 0.0489,
+   "D7": 0.054,
+   "D8": 0.01
+  },
+  "D_univariate_spearman_delta": {
+   "D1": -0.0169,
+   "D2": 0.2691,
+   "D3": 0.2303,
+   "D4": 0.1885,
+   "D5": 0.1489,
+   "D6": 0.0804,
+   "D7": 0.1992,
+   "D8": -0.0753
+  },
+  "latency": {
+   "query_encode_median_s": 0.0078,
+   "query_encode_p95_s": 0.0128,
+   "probe_20_median_s": 0.0432,
+   "rerank_median_s": 0.1732
+  },
+  "cost_at_b50_s": {
+   "Mono_cheap": 0.0866,
+   "Mono_cheapD": 0.0944,
+   "Probe20": 0.1298
+  }
+ },
+ "hotpotqa": {
+  "n_test": 7405,
+  "failure_rate": 0.1111,
+  "reachable_among_failing": 0.6865,
+  "mean_delta": 0.1238,
+  "G_oracle": 0.1154,
+  "routing_gain": {
+   "Mono_cheap": 0.0745,
+   "Mono_cheapD": 0.0838,
+   "Mono_full": 0.0761,
+   "Mono_fullD": 0.0842,
+   "Mono_D": 0.0815,
+   "Probe20": 0.081,
+   "S": 0.073,
+   "random": 0.0495
+  },
+  "contrasts": {
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0092,
+    "ci": [
+     0.0078,
+     0.0104
+    ],
+    "p": 0.0001
+   },
+   "Mono_fullD - Mono_full": {
+    "estimate": 0.008,
+    "ci": [
+     0.0068,
+     0.0093
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - S": {
+    "estimate": 0.0108,
+    "ci": [
+     0.0093,
+     0.0124
+    ],
+    "p": 0.0001
+   },
+   "Mono_D - random": {
+    "estimate": 0.032,
+    "ci": [
+     0.0301,
+     0.0338
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Probe20": {
+    "estimate": 0.0028,
+    "ci": [
+     0.0013,
+     0.0042
+    ],
+    "p": 0.0006
+   },
+   "Mono_cheap - random": {
+    "estimate": 0.025,
+    "ci": [
+     0.0233,
+     0.0269
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - random": {
+    "estimate": 0.0343,
+    "ci": [
+     0.0324,
+     0.036
+    ],
+    "p": 0.0001
+   },
+   "Mono_full - random": {
+    "estimate": 0.0266,
+    "ci": [
+     0.0249,
+     0.0285
+    ],
+    "p": 0.0001
+   },
+   "Mono_fullD - random": {
+    "estimate": 0.0347,
+    "ci": [
+     0.0329,
+     0.0365
+    ],
+    "p": 0.0001
+   },
+   "Probe20 - random": {
+    "estimate": 0.0315,
+    "ci": [
+     0.0295,
+     0.0334
+    ],
+    "p": 0.0001
+   },
+   "S - random": {
+    "estimate": 0.0235,
+    "ci": [
+     0.0217,
+     0.0252
+    ],
+    "p": 0.0001
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.3798,
+    "ci": [
+     0.3573,
+     0.404
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.5198,
+    "ci": [
+     0.4972,
+     0.5408
+    ]
+   },
+   "Mono_full": {
+    "estimate": 0.4039,
+    "ci": [
+     0.3815,
+     0.4286
+    ]
+   },
+   "Mono_fullD": {
+    "estimate": 0.5257,
+    "ci": [
+     0.5043,
+     0.5473
+    ]
+   },
+   "Mono_D": {
+    "estimate": 0.4847,
+    "ci": [
+     0.462,
+     0.5071
+    ]
+   },
+   "Probe20": {
+    "estimate": 0.478,
+    "ci": [
+     0.4531,
+     0.5007
+    ]
+   },
+   "S": {
+    "estimate": 0.356,
+    "ci": [
+     0.3326,
+     0.3784
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.6783,
+   "Mono_cheapD": 0.7259,
+   "Mono_full": 0.6868,
+   "Mono_fullD": 0.7374,
+   "Mono_D": 0.7121,
+   "Probe20": 0.7183,
+   "S": 0.643
+  },
+  "spearman_delta": {
+   "Mono_cheap": 0.3262,
+   "Mono_cheapD": 0.4255,
+   "Mono_full": 0.3437,
+   "Mono_fullD": 0.4409,
+   "Mono_D": 0.4005,
+   "Probe20": 0.3958,
+   "S": 0.294
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5588,
+   "Mono_cheapD": 0.6457,
+   "Mono_full": 0.5642,
+   "Mono_fullD": 0.6546,
+   "Mono_D": 0.6092,
+   "Probe20": 0.5456,
+   "S": 0.3718
+  },
+  "harm_among_selected": {
+   "Mono_cheap": {
+    "b10": 0.0784,
+    "b25": 0.0783,
+    "b50": 0.0929,
+    "b75": 0.0965
+   },
+   "Mono_cheapD": {
+    "b10": 0.0568,
+    "b25": 0.0665,
+    "b50": 0.0867,
+    "b75": 0.0931
+   },
+   "S": {
+    "b10": 0.0541,
+    "b25": 0.0713,
+    "b50": 0.0851,
+    "b75": 0.0965
+   }
+  },
+  "D_importance_in_Mono_cheapD": {
+   "D1": 0.0274,
+   "D2": 0.0443,
+   "D3": 0.107,
+   "D4": 0.0084,
+   "D5": 0.0275,
+   "D6": 0.0338,
+   "D7": 0.2441,
+   "D8": 0.014
+  },
+  "D_univariate_spearman_delta": {
+   "D1": -0.2088,
+   "D2": 0.1619,
+   "D3": 0.2732,
+   "D4": 0.2304,
+   "D5": 0.1051,
+   "D6": 0.0484,
+   "D7": 0.3822,
+   "D8": -0.0836
+  },
+  "latency": {
+   "query_encode_median_s": 0.0071,
+   "query_encode_p95_s": 0.0121,
+   "probe_20_median_s": 0.0581,
+   "rerank_median_s": 0.2184
+  },
+  "cost_at_b50_s": {
+   "Mono_cheap": 0.1092,
+   "Mono_cheapD": 0.1163,
+   "Probe20": 0.1674
+  }
+ },
+ "kill_rule": {
+  "rule": ">= +0.005 on >= 3 of 6 corpora and none below -0.005 (point estimates)",
+  "per_corpus": {
+   "nq": 0.0125,
+   "tripclick": -0.0,
+   "arguana": 0.0114,
+   "fiqa": 0.0125,
+   "dbpedia": 0.0059,
+   "hotpotqa": 0.0092
+  },
+  "n_at_or_above": 5,
+  "min": -0.0,
+  "verdict": "PROCEED to Stage 2"
+ }
+}
