@@ -41,6 +41,7 @@ FULL_INDEX = {"nq": ("data/nq_dense_embeddings.f16", "data/nq_dense_ids.txt"),
               "tripclick": ("data/dense_full_embeddings.f16", "data/dense_full_ids.txt")}
 BEIR_QUERIES = {"arguana": ["arguana"], "fiqa": ["fiqa-train", "fiqa-dev", "fiqa-test"],
                 "hotpotqa": ["hotpotqa-train", "hotpotqa-dev", "hotpotqa-test"], "dbpedia": ["dbpedia-test"]}
+STAGE2 = {"scidocs": ["scidocs"], "quora": ["quora-dev", "quora-test"]}
 
 
 def _h(q: str) -> str:
@@ -58,6 +59,14 @@ def frames(corpus: str) -> tuple[dict[str, list], dict[str, str], list[str]]:
             texts.update({k: q[k] for k in bm})
             fit += list(bm) if sp == "val" else []
         return rank, texts, fit
+    if corpus in STAGE2:  # query lists from the Stage-2 split manifest (scripts/88)
+        s = json.loads(Path("configs/depth_signal_stage2_split.json").read_text())[corpus]
+        qids, fit = (sorted(s["fold"]), sorted(s["fold"])) if corpus == "scidocs" else (s["fit"] + s["test"], s["fit"])
+        bm = json.loads(Path(f"results/{corpus}/bm25.json").read_text())
+        q = {}
+        for n in STAGE2[corpus]:
+            q.update(load_queries(n))
+        return {k: bm[k]["ranking"] for k in qids}, {k: q[k] for k in qids}, fit
     csvs = sorted(Path(f"results/{corpus}").glob(f"{corpus}_frozen*.csv"))
     fr = pd.concat([pd.read_csv(c, usecols=["query_id", "split"], dtype={"query_id": str}) for c in csvs])
     qids = sorted(set(fr.query_id))

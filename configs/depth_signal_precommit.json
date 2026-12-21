@@ -105,6 +105,11 @@
       "when": "After Stage 1 was computed (docs/depth_signal_stage1.json, scripts/87 at 01c59be); before any Stage-2 download.",
       "stage1_verdict": "PROCEED to Stage 2. G(Mono_cheapD) - G(Mono_cheap): NQ +0.0125, TripClick -0.0000, ArguAna +0.0114, FiQA +0.0125, DBPedia +0.0059, HotpotQA +0.0092 (5 of 6 >= +0.005; minimum -0.0000 >= -0.005). Exploratory; reused test sets.",
       "caveat_recorded_before_stage2": "bge-small-en-v1.5's fine-tuning data is not fully documented on its model card; BGE's published fine-tuning mixtures include MS MARCO, NQ and HotpotQA and reportedly Quora. Stage-1 gains on NQ and HotpotQA, and any Stage-2 gain on Quora, may partly reflect the encoder having been trained on that task's data. SCIDOCS is the cleaner confirmatory test of the two. The design, primary family and predictions are NOT changed; the paper will state this caveat and report the training-data status as far as it can be verified from BAAI's own documentation."
+    },
+    {
+      "date": "2026-12-21",
+      "when": "Before any Stage-2 relevance judgment was read (no qrels opened; runs not yet complete).",
+      "change": "(1) Quora telemetry WILL be run (chained last; expected to finish well before 2027-01-06), so Mono_full, Mono_fullD and S are reported on both Stage-2 corpora. (2) S on Stage-2 corpora, which have no deployed gate: the failure classifier is fit as scripts/54's runner 'failure' column (logistic regression on the 10 base features) on the Stage-2 fitting data. (3) Probe20 on Stage-2 corpora uses cross-encoder scores of BM25 ranks 1-20 taken from the rerank step's stored per-candidate scores (ce_all), identical to scoring them separately. (4) Self-exclusion is by query id only, as pre-registered; 0 self-id hits in the SCIDOCS BM25 run. Split manifest configs/depth_signal_stage2_split.json: SCIDOCS folds [201, 214, 184, 208, 193]; Quora 5,000 fit / 10,000 test, 2 exact-duplicate query texts across dev/test (kept; reported)."
     }
   ]
 }

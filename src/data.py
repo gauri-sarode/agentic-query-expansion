@@ -27,6 +27,10 @@ DATASET_IDS = {
     "hotpotqa-train": "beir/hotpotqa/train",
     "hotpotqa-dev": "beir/hotpotqa/dev",
     "hotpotqa-test": "beir/hotpotqa/test",
+    "scidocs": "beir/scidocs",
+    "quora": "beir/quora",
+    "quora-dev": "beir/quora/dev",
+    "quora-test": "beir/quora/test",
 }
 
 # dataset name -> (tripclick slice, split). "-test" is reserved for the
