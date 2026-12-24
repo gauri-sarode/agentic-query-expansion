@@ -37,7 +37,10 @@ them to a cheap benefit model improves budget-averaged routing gain on
 five of six development corpora and, pre-registered on two unseen
 corpora, on both (SCIDOCS $+0.003$ nDCG@10, Holm $p=0.03$; Quora
 $+0.014$, $p<0.001$), and raises the AUC for repairable failures on all
-eight. The gains are modest and the bi-encoder may have seen Quora in
+eight; an ablation attributes the gain to the features aimed at deep
+matches. At equal compute it also beats paying for a partial rerank,
+and it matches or beats a supervised QPP baseline, BERT-QPP, which
+shares the gate's blind spot. The gains are modest and the bi-encoder may have seen Quora in
 training, but they show that an inexpensive signal aimed at
 the reranker's structural constraint, rather than more accurate
 difficulty prediction, is what selective reranking needs.
@@ -93,11 +96,12 @@ reachability at $1$--$7\%$ of the reranker's cost.
 computing: an exploratory stage on six corpora with a kill rule, then a
 pre-registered confirmation on two unseen corpora with Holm correction.
 Depth agreement improves routing on seven of eight corpora, confirmed on
-both unseen ones, and raises reachability AUC on all eight. We compare
-against a learned failure gate, a partial-reranking probe, and an
-external supervised QPP baseline, BERT-QPP~\cite{bert-qpp}, and report every
-pre-committed result, including the null corpus and the contamination
-risk.
+both unseen ones, and raises reachability AUC on all eight. An ablation
+attributes the gain to the reachability-oriented features. We compare
+against a learned failure gate, a partial-reranking probe at equal
+budget and at equal compute, and an external supervised QPP baseline,
+BERT-QPP~\cite{bert-qpp}, and report every pre-committed result,
+including the null corpus and the contamination risk.
 
 % =====================================================================
 \section{Related Work}
@@ -341,13 +345,14 @@ in advance.
 \textbf{Baselines.} The failure gate $S$ (Table~\ref{tab:terms});
 \emph{Probe20}, a benefit model on cross-encoder scores of the BM25 top
 20, i.e.\ paying a fifth of the reranking to decide on the rest; and
-BERT-QPP~\cite{bert-qpp}, a cross-encoder over the query and its BM25
-top document fine-tuned to predict BM25 nDCG@10 (routing by lowest
-prediction, as published) and, as a stronger use of the same
-architecture, to predict $\Delta$ (BQ$_\Delta$). BERT-QPP was added
-after review, under its own protocol committed before training, and is
-exploratory. Its configuration is fixed (MiniLM initialisation, 2
-epochs, learning rate $2\cdot10^{-5}$, no tuning).
+BERT-QPP~\cite{bert-qpp}, an external supervised QPP baseline: a
+cross-encoder over the query and its BM25 top document, fine-tuned to
+predict BM25 nDCG@10 and routing by lowest prediction, as published. We
+also train the same architecture on $\Delta$ (BERT-QPP$_\Delta$), a
+benefit-targeted use of it. Both were added after review under their
+own protocol, committed before training, and are exploratory; the
+configuration is fixed (MiniLM initialisation, 2 epochs, learning rate
+$2\cdot10^{-5}$, no tuning) and uses the same folds as every router.
 
 \textbf{Contamination.} BGE was fine-tuned on a large mixture of
 public retrieval data whose English composition its report does not
@@ -369,7 +374,7 @@ nDCG@10 with 95\% CI; AUC $R\mid F$: reachability among failing queries
 for the gate and for Cheap+D. Status: dev = inspected development
 corpus (stage 1, exploratory); conf = pre-registered confirmation
 (stage 2); $^\dagger$ possible bi-encoder training exposure.
-BERT-QPP columns exploratory.}
+BERT-QPP (as published) exploratory.}
 \label{tab:summary}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
@@ -377,17 +382,17 @@ BERT-QPP columns exploratory.}
 \toprule
 & & & & \multicolumn{6}{c}{Gap closure} & & \multicolumn{2}{c}{AUC $R\mid F$} \\
 \cmidrule(lr){5-10}\cmidrule(lr){12-13}
-Corpus & Status & $n$ & $\bar\Delta$ & $S$ & Probe20 & BQ$_\Delta$ & Cheap & Full+D & Cheap+D & Cheap+D $-$ Cheap & $S$ & Cheap+D \\
+Corpus & Status & $n$ & $\bar\Delta$ & $S$ & Probe20 & BERT-QPP & Cheap & Full+D & Cheap+D & Cheap+D $-$ Cheap & $S$ & Cheap+D \\
 \midrule
-NQ        & dev$^\dagger$ & 2{,}052 & $+.225$ & .02 & .32 & \tbd{} & .13 & .25 & .25 & $+.013$ [$+.008$, $+.018$] & .35 & .63 \\
-TripClick & dev           & 1{,}175 & $-.028$ & .03 & .05 & \tbd{} & $-.01$ & $-.02$ & $-.01$ & $-.000$ [$-.005$, $+.005$] & .45 & .53 \\
-ArguAna   & dev           & 430     & $-.071$ & $-.04$ & .04 & \tbd{} & .04 & .10 & .13 & $+.011$ [$-.002$, $+.021$] & .27 & .46 \\
-FiQA      & dev           & 648     & $+.100$ & .13 & .11 & \tbd{} & .04 & .23 & .24 & $+.013$ [$+.007$, $+.019$] & .53 & .59 \\
-DBPedia   & dev           & 400     & $+.135$ & .03 & .25 & \tbd{} & .12 & .26 & .24 & $+.006$ [$+.001$, $+.012$] & .40 & .69 \\
-HotpotQA  & dev$^\dagger$ & 7{,}405 & $+.124$ & .36 & .48 & \tbd{} & .38 & .53 & .52 & $+.009$ [$+.008$, $+.010$] & .37 & .65 \\
+NQ        & dev$^\dagger$ & 2{,}052 & $+.225$ & .02 & .32 & .16 & .13 & .25 & .25 & $+.013$ [$+.008$, $+.018$] & .35 & .63 \\
+TripClick & dev           & 1{,}175 & $-.028$ & .03 & .05 & .01 & $-.01$ & $-.02$ & $-.01$ & $-.000$ [$-.005$, $+.005$] & .45 & .53 \\
+ArguAna   & dev           & 430     & $-.071$ & $-.04$ & .04 & .05 & .04 & .10 & .13 & $+.011$ [$-.002$, $+.021$] & .27 & .46 \\
+FiQA      & dev           & 648     & $+.100$ & .13 & .11 & .14 & .04 & .23 & .24 & $+.013$ [$+.007$, $+.019$] & .53 & .59 \\
+DBPedia   & dev           & 400     & $+.135$ & .03 & .25 & .12 & .12 & .26 & .24 & $+.006$ [$+.001$, $+.012$] & .40 & .69 \\
+HotpotQA  & dev$^\dagger$ & 7{,}405 & $+.124$ & .36 & .48 & .46 & .38 & .53 & .52 & $+.009$ [$+.008$, $+.010$] & .37 & .65 \\
 \midrule
-SCIDOCS   & conf          & 1{,}000 & $+.011$ & .06 & .08 & \tbd{} & $-.00$ & .05 & .09 & $+.003$ [$+.000$, $+.005$] & .40 & .55 \\
-Quora     & conf$^\dagger$& 10{,}000& $+.031$ & .19 & .35 & \tbd{} & .21 & .42 & .42 & $+.014$ [$+.012$, $+.016$] & .40 & .54 \\
+SCIDOCS   & conf          & 1{,}000 & $+.011$ & .06 & .08 & .08 & $-.00$ & .05 & .09 & $+.003$ [$+.000$, $+.005$] & .40 & .55 \\
+Quora     & conf$^\dagger$& 10{,}000& $+.031$ & .19 & .35 & .35 & .21 & .42 & .42 & $+.014$ [$+.012$, $+.016$] & .40 & .54 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -415,7 +420,44 @@ $0.27$--$0.53$. The reachability-oriented features carry the signal: one of D2--
 and D7 is the D feature most correlated with $\Delta$ on six corpora
 (D7 on HotpotQA, Spearman $0.38$) and the most important in Cheap+D on
 seven; the exception both times includes TripClick, where D does not
-help.
+help. A pre-committed ablation (Table~\ref{tab:ablate}, left)
+splits D into the reachability-oriented features (D2--D4, D7) and the
+general-agreement ones (D1, D5, D6, D8). As predicted, the former alone
+recover $64$--$111\%$ of the full-D gain on every corpus where D helps,
+beat the agreement features on all seven (significantly on NQ, FiQA,
+HotpotQA and Quora), and raise reachability AUC more on all eight; the
+agreement features add at most $+0.003$.
+
+\begin{table*}[t]
+\caption{Left: feature-group ablation, routing-gain difference from
+Cheap (nDCG@10, 95\% CI) and reachability AUC among failing queries.
+Right: equal-compute comparison; every router spends the same total time
+per query, at budgets $10$--$75\%$ of a full rerank, averaged. All
+exploratory, pre-committed before computing. $^\dagger$ possible
+bi-encoder training exposure.}
+\label{tab:ablate}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrrll@{}}
+\toprule
+& \multicolumn{4}{c}{Ablation (equal budget)} & \multicolumn{2}{c}{Equal compute} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Corpus & +Reach $-$ Cheap & +Agree $-$ Cheap & AUC$_R$ Reach & AUC$_R$ Agree & Cheap+D $-$ Probe20 & Cheap+D $-$ Cheap \\
+\midrule
+NQ$^\dagger$       & $+.014$ [$+.009$, $+.019$] & $+.002$ [$-.001$, $+.006$] & .64 & .55 & $+.028$ [$+.022$, $+.033$] & $+.009$ [$+.004$, $+.014$] \\
+TripClick           & $-.000$ [$-.004$, $+.004$] & $+.000$ [$-.005$, $+.004$] & .53 & .48 & $-.006$ [$-.012$, $-.000$] & $+.001$ [$-.005$, $+.005$] \\
+ArguAna             & $+.011$ [$-.002$, $+.020$] & $+.003$ [$-.006$, $+.013$] & .48 & .42 & $+.004$ [$-.009$, $+.017$] & $+.011$ [$+.000$, $+.023$] \\
+FiQA                & $+.011$ [$+.005$, $+.017$] & $+.002$ [$-.003$, $+.006$] & .57 & .54 & $+.028$ [$+.021$, $+.036$] & $+.012$ [$+.006$, $+.018$] \\
+DBPedia             & $+.004$ [$-.001$, $+.010$] & $+.001$ [$-.003$, $+.006$] & .64 & .52 & $+.019$ [$+.013$, $+.026$] & $-.001$ [$-.006$, $+.004$] \\
+HotpotQA$^\dagger$ & $+.009$ [$+.007$, $+.010$] & $+.001$ [$+.000$, $+.002$] & .64 & .53 & $+.030$ [$+.029$, $+.032$] & $+.004$ [$+.003$, $+.005$] \\
+\midrule
+SCIDOCS             & $+.002$ [$-.000$, $+.004$] & $+.001$ [$-.001$, $+.004$] & .56 & .53 & $+.002$ [$-.001$, $+.005$] & $+.003$ [$+.000$, $+.005$] \\
+Quora$^\dagger$    & $+.013$ [$+.011$, $+.015$] & $+.003$ [$+.002$, $+.005$] & .53 & .42 & $+.014$ [$+.012$, $+.016$] & $+.009$ [$+.007$, $+.011$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\input{fig_budget_curves}
 
 \textbf{How does it compare with the alternatives?} Cheap+D beats the
 failure gate on six corpora ($+0.007$ to $+0.024$, all intervals above
@@ -423,22 +465,41 @@ zero) and ties on TripClick and SCIDOCS, at a fraction of its cost.
 Against Probe20, which pays for cross-encoding twenty documents per
 query, it is better on FiQA, HotpotQA and Quora, tied on four corpora and worse only on
 NQ ($-0.007$), where reranking helps almost everywhere and partial
-reranking is very informative. \tbd{BERT-QPP: Cheap+D $-$ BQ$_\Delta$,
-BQ$_{\text{perf}}$ vs.\ random, Holm over 8.}
+reranking is very informative. BERT-QPP is a competent difficulty
+router: it predicts BM25 nDCG@10 at Spearman $0.19$--$0.67$ and beats
+random on five corpora, SCIDOCS borderline (gap closure up to $0.46$ on
+HotpotQA). Yet it
+inherits the gate's blind spot, ranking reachable failures below
+unreachable ones on seven corpora (AUC $0.34$--$0.45$; DBPedia $0.52$).
+Cheap+D beats it on NQ, HotpotQA and Quora ($+0.004$ to $+0.010$,
+intervals above zero) and ties on the other five, at similar cost ($5$--$11$\,ms
+against $7$\,ms). BERT-QPP$_\Delta$ learns a usable benefit signal only
+with the most training queries (HotpotQA, Quora: Spearman with $\Delta$
+$0.31$, $0.24$) and is anti-correlated with $\Delta$ on four smaller
+corpora; Cheap+D beats it on six corpora (Holm over eight, $p\le0.015$)
+and ties on ArguAna and TripClick.
 
 \textbf{What does it cost?} Depth agreement adds $7$\,ms per query
-($p_{95}\le34$\,ms). Probe20 costs $22$--$264$\,ms and full reranking
-$0.10$--$1.26$\,s; the QPP features cost $0.03$\,s (SCIDOCS) to
-$2.8$\,s (HotpotQA) in our implementation, more than reranking
-on some corpora. Reranking half the queries by Cheap+D therefore costs
-half the reranking budget plus $1$--$7\%$ of a full rerank, against
-$18$--$32\%$ for Probe20.
+($p_{95}\le34$\,ms), $1$--$7\%$ of a full rerank. Probe20 costs
+$22$--$264$\,ms ($18$--$32\%$) and full reranking $0.10$--$1.26$\,s;
+the QPP features cost $0.03$\,s (SCIDOCS) to $2.8$\,s (HotpotQA) in our
+implementation, more than reranking on some corpora.
+Table~\ref{tab:ablate} (right) therefore compares routers at
+\emph{equal compute}: every router spends the same total time per
+query, so one that pays for a signal reranks fewer queries (Probe20's
+twenty scores are reused when it reranks). Counted this way, Cheap+D
+beats Probe20 on five corpora ($+0.014$ to $+0.030$), including NQ,
+where it lost at equal budget; it loses only on TripClick ($-0.006$).
+Paying for D still beats the free Cheap router on six corpora; on
+DBPedia, where encoding costs $4.5\%$ of a rerank, the gain vanishes
+($-0.001$).
 
 \textbf{Where does it not help?} On TripClick, where reranking loses
 on average and relevance labels are sparse clicks, no pre-reranking
 router beats random by a resolvable margin, with or without D. On SCIDOCS the
 gain is real but small: gap closure $0.09$ against $0.08$ for Probe20
-and $0.06$ for the gate, with no secondary contrast significant. Where
+and BERT-QPP and $0.06$ for the gate, and no pre-registered secondary
+contrast is significant. Where
 the reranker's average benefit is near zero, there is little to route.
 
 % =====================================================================
@@ -449,7 +510,11 @@ the reranker's average benefit is near zero, there is little to route.
 it cannot see whether the repair is in the pool, and a signal that
 looks there routes better. The routing improvement is pre-registered
 on two corpora and replicated on five development corpora; the
-mechanism, higher reachability AUC, holds on all eight. The improvement
+mechanism holds on all eight: reachability AUC rises with D, and an
+ablation attributes the routing gain to the features aimed at deep
+matches. An external supervised QPP model, trained on the same data,
+shares the failure gate's blind spot, so it is not a weakness of our
+gate's features alone. The improvement
 is modest: up to $0.014$ nDCG@10 averaged over budgets, and $0.003$ on
 the cleanest unseen corpus. The largest gain is on Quora, which the
 bi-encoder may have seen in training, as it may NQ and HotpotQA. We report the gains at that size rather than as a

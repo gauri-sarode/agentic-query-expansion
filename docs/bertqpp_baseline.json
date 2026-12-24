@@ -1,0 +1,898 @@
+{
+ "_note": "EXPLORATORY external baseline, configs/bertqpp_baseline_precommit.json (committed before training). Fixed-pool reranking. Aggregates only.",
+ "nq": {
+  "n_test": 2052,
+  "routing_gain": {
+   "Mono_cheap": 0.1035,
+   "Mono_cheapD": 0.1161,
+   "BQ_perf": 0.1066,
+   "BQ_delta": 0.0756,
+   "random": 0.09
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0405,
+    "ci": [
+     0.0339,
+     0.0477
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.0095,
+    "ci": [
+     0.0032,
+     0.0169
+    ],
+    "p": 0.004
+   },
+   "BQ_delta - random": {
+    "estimate": -0.0144,
+    "ci": [
+     -0.0192,
+     -0.0101
+    ],
+    "p": 0.0001
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0166,
+    "ci": [
+     0.0115,
+     0.0209
+    ],
+    "p": 0.0001
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": -0.028,
+    "ci": [
+     -0.0345,
+     -0.0214
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0125,
+    "ci": [
+     0.0077,
+     0.0181
+    ],
+    "p": 0.0001
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.1313,
+    "ci": [
+     0.0827,
+     0.1779
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.2528,
+    "ci": [
+     0.2045,
+     0.301
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.1607,
+    "ci": [
+     0.1117,
+     0.2009
+    ]
+   },
+   "BQ_delta": {
+    "estimate": -0.1401,
+    "ci": [
+     -0.1865,
+     -0.0976
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.575,
+   "Mono_cheapD": 0.6196,
+   "BQ_perf": 0.5478,
+   "BQ_delta": 0.4646
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5694,
+   "Mono_cheapD": 0.6332,
+   "BQ_perf": 0.3749,
+   "BQ_delta": 0.6162
+  },
+  "bq_latency_s": {
+   "median": 0.0092,
+   "p95": 0.0108
+  },
+  "bq_n_no_hit": 0
+ },
+ "tripclick": {
+  "n_test": 1175,
+  "routing_gain": {
+   "Mono_cheap": -0.0118,
+   "Mono_cheapD": -0.0118,
+   "BQ_perf": -0.0105,
+   "BQ_delta": -0.0091,
+   "random": -0.0111
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": -0.0027,
+    "ci": [
+     -0.0095,
+     0.0038
+    ],
+    "p": 0.4116
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": -0.0013,
+    "ci": [
+     -0.0073,
+     0.0052
+    ],
+    "p": 0.7584
+   },
+   "BQ_delta - random": {
+    "estimate": 0.002,
+    "ci": [
+     -0.0023,
+     0.0068
+    ],
+    "p": 0.3528
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0006,
+    "ci": [
+     -0.0043,
+     0.0051
+    ],
+    "p": 0.873
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": 0.0027,
+    "ci": [
+     -0.0042,
+     0.0097
+    ],
+    "p": 0.4514
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": -0.0,
+    "ci": [
+     -0.0052,
+     0.0048
+    ],
+    "p": 0.9588
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": -0.0095,
+    "ci": [
+     -0.0738,
+     0.0607
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": -0.0096,
+    "ci": [
+     -0.0757,
+     0.0598
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.0088,
+    "ci": [
+     -0.0617,
+     0.0765
+    ]
+   },
+   "BQ_delta": {
+    "estimate": 0.0292,
+    "ci": [
+     -0.0343,
+     0.0968
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.4795,
+   "Mono_cheapD": 0.4714,
+   "BQ_perf": 0.4741,
+   "BQ_delta": 0.5372
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5027,
+   "Mono_cheapD": 0.5264,
+   "BQ_perf": 0.3777,
+   "BQ_delta": 0.6208
+  },
+  "bq_latency_s": {
+   "median": 0.0086,
+   "p95": 0.0118
+  },
+  "bq_n_no_hit": 0
+ },
+ "arguana": {
+  "n_test": 430,
+  "routing_gain": {
+   "Mono_cheap": -0.0237,
+   "Mono_cheapD": -0.0124,
+   "BQ_perf": -0.022,
+   "BQ_delta": -0.02,
+   "random": -0.0285
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0076,
+    "ci": [
+     -0.0089,
+     0.0222
+    ],
+    "p": 0.3974
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.0096,
+    "ci": [
+     -0.0071,
+     0.025
+    ],
+    "p": 0.2582
+   },
+   "BQ_delta - random": {
+    "estimate": 0.0085,
+    "ci": [
+     -0.003,
+     0.0204
+    ],
+    "p": 0.1438
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0065,
+    "ci": [
+     -0.005,
+     0.0176
+    ],
+    "p": 0.2754
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": 0.0037,
+    "ci": [
+     -0.014,
+     0.0202
+    ],
+    "p": 0.7386
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0114,
+    "ci": [
+     -0.0018,
+     0.0213
+    ],
+    "p": 0.0962
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.0397,
+    "ci": [
+     -0.0554,
+     0.1505
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.1347,
+    "ci": [
+     0.0337,
+     0.2222
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.054,
+    "ci": [
+     -0.0414,
+     0.1481
+    ]
+   },
+   "BQ_delta": {
+    "estimate": 0.0708,
+    "ci": [
+     -0.0253,
+     0.1765
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.4941,
+   "Mono_cheapD": 0.5515,
+   "BQ_perf": 0.5473,
+   "BQ_delta": 0.4726
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4531,
+   "Mono_cheapD": 0.4572,
+   "BQ_perf": 0.384,
+   "BQ_delta": 0.6447
+  },
+  "bq_latency_s": {
+   "median": 0.0072,
+   "p95": 0.0103
+  },
+  "bq_n_no_hit": 0
+ },
+ "fiqa": {
+  "n_test": 648,
+  "routing_gain": {
+   "Mono_cheap": 0.0428,
+   "Mono_cheapD": 0.0554,
+   "BQ_perf": 0.049,
+   "BQ_delta": 0.0331,
+   "random": 0.0401
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0223,
+    "ci": [
+     0.0148,
+     0.0311
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.0064,
+    "ci": [
+     -0.0008,
+     0.014
+    ],
+    "p": 0.0832
+   },
+   "BQ_delta - random": {
+    "estimate": -0.007,
+    "ci": [
+     -0.0126,
+     -0.0018
+    ],
+    "p": 0.0092
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0089,
+    "ci": [
+     0.0036,
+     0.0146
+    ],
+    "p": 0.0018
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": -0.0098,
+    "ci": [
+     -0.0181,
+     -0.0022
+    ],
+    "p": 0.0132
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0125,
+    "ci": [
+     0.0067,
+     0.0192
+    ],
+    "p": 0.0002
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.0439,
+    "ci": [
+     -0.045,
+     0.1412
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.2428,
+    "ci": [
+     0.1588,
+     0.3275
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.1413,
+    "ci": [
+     0.058,
+     0.2293
+    ]
+   },
+   "BQ_delta": {
+    "estimate": -0.1109,
+    "ci": [
+     -0.1997,
+     -0.0272
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.5281,
+   "Mono_cheapD": 0.6239,
+   "BQ_perf": 0.5098,
+   "BQ_delta": 0.5026
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5397,
+   "Mono_cheapD": 0.5912,
+   "BQ_perf": 0.4089,
+   "BQ_delta": 0.6055
+  },
+  "bq_latency_s": {
+   "median": 0.0093,
+   "p95": 0.0121
+  },
+  "bq_n_no_hit": 0
+ },
+ "dbpedia": {
+  "n_test": 400,
+  "routing_gain": {
+   "Mono_cheap": 0.0605,
+   "Mono_cheapD": 0.0663,
+   "BQ_perf": 0.0601,
+   "BQ_delta": 0.0469,
+   "random": 0.0539
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0194,
+    "ci": [
+     0.0118,
+     0.0278
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.0062,
+    "ci": [
+     -0.0018,
+     0.0142
+    ],
+    "p": 0.1344
+   },
+   "BQ_delta - random": {
+    "estimate": -0.0069,
+    "ci": [
+     -0.0124,
+     -0.0021
+    ],
+    "p": 0.0072
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0062,
+    "ci": [
+     0.001,
+     0.0119
+    ],
+    "p": 0.024
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": -0.0135,
+    "ci": [
+     -0.0207,
+     -0.0067
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0059,
+    "ci": [
+     0.0006,
+     0.0117
+    ],
+    "p": 0.0284
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.1245,
+    "ci": [
+     0.0274,
+     0.2299
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.2351,
+    "ci": [
+     0.1254,
+     0.351
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.1174,
+    "ci": [
+     0.0153,
+     0.2208
+    ]
+   },
+   "BQ_delta": {
+    "estimate": -0.1308,
+    "ci": [
+     -0.2348,
+     -0.0443
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.58,
+   "Mono_cheapD": 0.6619,
+   "BQ_perf": 0.4797,
+   "BQ_delta": 0.5171
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4564,
+   "Mono_cheapD": 0.6859,
+   "BQ_perf": 0.5154,
+   "BQ_delta": 0.4879
+  },
+  "bq_latency_s": null,
+  "bq_n_no_hit": 0
+ },
+ "hotpotqa": {
+  "n_test": 7405,
+  "routing_gain": {
+   "Mono_cheap": 0.0745,
+   "Mono_cheapD": 0.0838,
+   "BQ_perf": 0.0798,
+   "BQ_delta": 0.074,
+   "random": 0.0495
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0098,
+    "ci": [
+     0.008,
+     0.0114
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.004,
+    "ci": [
+     0.0025,
+     0.0053
+    ],
+    "p": 0.0001
+   },
+   "BQ_delta - random": {
+    "estimate": 0.0245,
+    "ci": [
+     0.0228,
+     0.0263
+    ],
+    "p": 0.0001
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0303,
+    "ci": [
+     0.0286,
+     0.0321
+    ],
+    "p": 0.0001
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": -0.0005,
+    "ci": [
+     -0.0024,
+     0.0013
+    ],
+    "p": 0.5426
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0092,
+    "ci": [
+     0.0078,
+     0.0104
+    ],
+    "p": 0.0001
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.3798,
+    "ci": [
+     0.3573,
+     0.404
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.5198,
+    "ci": [
+     0.4972,
+     0.5408
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.4598,
+    "ci": [
+     0.438,
+     0.4816
+    ]
+   },
+   "BQ_delta": {
+    "estimate": 0.3719,
+    "ci": [
+     0.3481,
+     0.3959
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.6783,
+   "Mono_cheapD": 0.7259,
+   "BQ_perf": 0.7023,
+   "BQ_delta": 0.6652
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5588,
+   "Mono_cheapD": 0.6457,
+   "BQ_perf": 0.3431,
+   "BQ_delta": 0.4324
+  },
+  "bq_latency_s": {
+   "median": 0.0097,
+   "p95": 0.0134
+  },
+  "bq_n_no_hit": 0
+ },
+ "scidocs": {
+  "n_test": 1000,
+  "routing_gain": {
+   "Mono_cheap": 0.0045,
+   "Mono_cheapD": 0.0073,
+   "BQ_perf": 0.007,
+   "BQ_delta": 0.0021,
+   "random": 0.0046
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0052,
+    "ci": [
+     0.0015,
+     0.0088
+    ],
+    "p": 0.005
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.0003,
+    "ci": [
+     -0.0031,
+     0.0035
+    ],
+    "p": 0.8706
+   },
+   "BQ_delta - random": {
+    "estimate": -0.0024,
+    "ci": [
+     -0.0047,
+     -0.0002
+    ],
+    "p": 0.0342
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0024,
+    "ci": [
+     0.0,
+     0.0047
+    ],
+    "p": 0.0478
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": -0.0024,
+    "ci": [
+     -0.0057,
+     0.0008
+    ],
+    "p": 0.1472
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0028,
+    "ci": [
+     0.0003,
+     0.0052
+    ],
+    "p": 0.0284
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": -0.0013,
+    "ci": [
+     -0.0744,
+     0.0747
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.0873,
+    "ci": [
+     -0.0052,
+     0.1662
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.0777,
+    "ci": [
+     -0.0031,
+     0.1496
+    ]
+   },
+   "BQ_delta": {
+    "estimate": -0.0781,
+    "ci": [
+     -0.1485,
+     -0.0037
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.5005,
+   "Mono_cheapD": 0.529,
+   "BQ_perf": 0.4848,
+   "BQ_delta": 0.5053
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4958,
+   "Mono_cheapD": 0.5539,
+   "BQ_perf": 0.4507,
+   "BQ_delta": 0.5331
+  },
+  "bq_latency_s": {
+   "median": 0.0109,
+   "p95": 0.0151
+  },
+  "bq_n_no_hit": 0
+ },
+ "quora": {
+  "n_test": 10000,
+  "routing_gain": {
+   "Mono_cheap": 0.0255,
+   "Mono_cheapD": 0.0391,
+   "BQ_perf": 0.0347,
+   "BQ_delta": 0.0345,
+   "random": 0.0125
+  },
+  "contrasts": {
+   "Mono_cheapD - BQ_delta": {
+    "estimate": 0.0046,
+    "ci": [
+     0.0028,
+     0.0063
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - BQ_perf": {
+    "estimate": 0.0044,
+    "ci": [
+     0.0025,
+     0.006
+    ],
+    "p": 0.0001
+   },
+   "BQ_delta - random": {
+    "estimate": 0.022,
+    "ci": [
+     0.0201,
+     0.0239
+    ],
+    "p": 0.0001
+   },
+   "BQ_perf - random": {
+    "estimate": 0.0222,
+    "ci": [
+     0.0205,
+     0.0241
+    ],
+    "p": 0.0001
+   },
+   "BQ_delta - Mono_cheap": {
+    "estimate": 0.009,
+    "ci": [
+     0.007,
+     0.0112
+    ],
+    "p": 0.0001
+   },
+   "Mono_cheapD - Mono_cheap": {
+    "estimate": 0.0136,
+    "ci": [
+     0.0115,
+     0.0156
+    ],
+    "p": 0.0001
+   }
+  },
+  "gap_closure": {
+   "Mono_cheap": {
+    "estimate": 0.2077,
+    "ci": [
+     0.1793,
+     0.2355
+    ]
+   },
+   "Mono_cheapD": {
+    "estimate": 0.4244,
+    "ci": [
+     0.3941,
+     0.4508
+    ]
+   },
+   "BQ_perf": {
+    "estimate": 0.3545,
+    "ci": [
+     0.3288,
+     0.3818
+    ]
+   },
+   "BQ_delta": {
+    "estimate": 0.3509,
+    "ci": [
+     0.3226,
+     0.3781
+    ]
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.6817,
+   "Mono_cheapD": 0.7307,
+   "BQ_perf": 0.7686,
+   "BQ_delta": 0.7367
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4531,
+   "Mono_cheapD": 0.5367,
+   "BQ_perf": 0.4125,
+   "BQ_delta": 0.4337
+  },
+  "bq_latency_s": {
+   "median": 0.0045,
+   "p95": 0.0092
+  },
+  "bq_n_no_hit": 0
+ },
+ "primary_holm": {
+  "nq": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "fiqa": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "dbpedia": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "hotpotqa": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "quora": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "scidocs": {
+   "p": 0.005,
+   "p_holm": 0.015,
+   "reject": true
+  },
+  "arguana": {
+   "p": 0.3974,
+   "p_holm": 0.7948,
+   "reject": false
+  },
+  "tripclick": {
+   "p": 0.4116,
+   "p_holm": 0.7948,
+   "reject": false
+  }
+ }
+}
