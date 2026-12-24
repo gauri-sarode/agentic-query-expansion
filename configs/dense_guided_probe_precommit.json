@@ -1,0 +1,37 @@
+{
+ "name": "Dense-guided probe (DG): cross-encode only the deep candidates the bi-encoder flags, as a routing signal for fixed-pool reranking",
+ "written": "2026-12-24",
+ "status": "EXPLORATORY feasibility check (step 1). Committed before any DG feature is computed. All 8 corpora's labels were already read (configs/depth_signal_precommit.json Stages 1-2), so nothing here is confirmatory. If the go rule below passes, step 2 is a separate pre-registered confirmation on corpora not yet downloaded.",
+ "motivation": "D estimates from bi-encoder agreement whether a repairable document sits deep in the BM25 pool; DG checks that estimate with the reranker itself, on only those documents, at a few percent of a full rerank.",
+ "probe_set": {
+  "DG_k": "the k documents at BM25 ranks 11-100 with the highest bge-small-en-v1.5 cosine (results/depth_signal/{c}_cos.json, BM25 order; ties by BM25 rank), plus the BM25 rank-1 document; k+1 cross-encoder pairs per query",
+  "BG_k (control)": "BM25 ranks 11..10+k plus BM25 rank 1: same size, no dense guidance; isolates whether the dense choice matters",
+  "k": {"primary": 5, "sensitivity": [3, 10]}
+ },
+ "features": {
+  "G": ["g1 max CE over the k deep documents", "g2 mean CE over them", "g3 count with CE > 0", "g4 g1 - CE(BM25 rank 1)", "g5 CE(BM25 rank 1)"],
+  "routers": {"Mono_cheapDG": "CHEAP + D + G(DG_5)", "Mono_cheapDBG": "CHEAP + D + G(BG_5)", "Mono_cheapDG3 / Mono_cheapDG10": "sensitivity"},
+  "learner": "the fixed LightGBM configuration of scripts/81 (a81.LGB), regression on Delta; no tuning"
+ },
+ "cross_encoder_scores": {
+  "source": "cached MiniLM scores, no new model runs. Stage 1 corpora: known exactly for the BM25 top 20 (results/probes) and the CE top 50 (rerank files); any other document ranks below CE 50th and cannot enter the reranked top 10.",
+  "censoring": "an unknown score is imputed as the constant -11.0 (fixed now, not tuned; below the 50th CE score on nearly all queries). Using the query's own 50th score would leak full-rerank information and is not allowed.",
+  "censoring_check": "SCIDOCS and Quora store all 100 scores (ce_all). Primary results on them apply the same censoring as Stage 1 (known = BM25 top 20 union CE top 50); the uncensored result is reported beside it. Censoring rate among probed documents reported for every corpus."
+ },
+ "compute": {
+  "ce_cost": "c_ce(n) = a + b n, the line through the corpus's probe_20 and full-rerank (100 pairs) medians, a floored at 0 (latency sources as scripts/91)",
+  "router_cost": "c_DG = c_D (query encode) + c_ce(k+1); probe scores are NOT reused in the later rerank (conservative)",
+  "equal_compute": "as configs/depth_signal_followup_precommit.json C: a router costing c_x reranks floor(max(0, b - c_x/c_rerank) n) queries; Probe20 keeps its reuse rule; Mono_cheapD pays c_D",
+  "budgets": [0.10, 0.25, 0.50, 0.75],
+  "note": "costs are interpolated, not measured; step 2 measures DG latency directly"
+ },
+ "comparisons": {
+  "primary": "equal-compute Mono_cheapDG - Mono_cheapD, budget-averaged, paired bootstrap 10,000 resamples seed 42, Holm over the 8 corpora",
+  "secondary": ["equal-compute Mono_cheapDG - Probe20", "equal-compute Mono_cheapDG - Mono_cheap", "fixed-share Mono_cheapDG - Mono_cheapD", "fixed-share Mono_cheapDG - Mono_cheapDBG (does dense guidance matter)"],
+  "descriptive": ["gap closure at fixed share", "reachability AUC among failing queries", "helped AUC", "k sensitivity", "SCIDOCS/Quora uncensored vs censored"]
+ },
+ "go_rule": "Proceed to step 2 only if the primary contrast is positive on at least 6 of 8 corpora AND Holm-significant on at least 3. Otherwise stop: the paper stays as is, and DG is reported (if at all) as a negative exploratory result.",
+ "predictions": "DG beats D at equal compute on most corpora, most where reranking helps on average; DG beats BG at fixed share (dense guidance matters); DG reachability AUC above D's.",
+ "reporting": "All results reported whichever way they come out. Aggregates only; TripClick per-query values never committed.",
+ "outputs": {"aggregates": "docs/dense_guided_probe.json"}
+}
