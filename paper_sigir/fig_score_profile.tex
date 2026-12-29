@@ -30,7 +30,7 @@
 \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
-\begin{axis}[profplot, title={DBPedia (pre-registered)}]
+\begin{axis}[profplot, title={DBPedia}]
 \addplot[name path=p_faillo2, draw=none, forget plot] coordinates {(1,0.000) (2,0.000) (3,0.000) (4,0.025) (5,0.075) (6,0.150) (7,0.125) (8,0.150) (9,0.350) (10,0.300)};
 \addplot[name path=p_failhi2, draw=none, forget plot] coordinates {(1,0.075) (2,0.075) (3,0.125) (4,0.250) (5,0.300) (6,0.425) (7,0.376) (8,0.425) (9,0.650) (10,0.600)};
 \addplot[red!75!black, fill opacity=0.15, forget plot] fill between[of=p_faillo2 and p_failhi2];
@@ -42,7 +42,7 @@
 \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
-\begin{axis}[profplot, title={HotpotQA (pre-registered)}]
+\begin{axis}[profplot, title={HotpotQA}]
 \addplot[name path=p_faillo3, draw=none, forget plot] coordinates {(1,0.000) (2,0.000) (3,0.001) (4,0.005) (5,0.009) (6,0.039) (7,0.061) (8,0.134) (9,0.234) (10,0.479)};
 \addplot[name path=p_failhi3, draw=none, forget plot] coordinates {(1,0.000) (2,0.004) (3,0.011) (4,0.022) (5,0.027) (6,0.071) (7,0.100) (8,0.185) (9,0.300) (10,0.551)};
 \addplot[red!75!black, fill opacity=0.15, forget plot] fill between[of=p_faillo3 and p_failhi3];
@@ -56,6 +56,6 @@
 \caption{One score, two targets (reranking, test, 95\% bootstrap bands, 2{,}000 resamples). By decile
 of the learned failure gate's score, the failure rate rises steeply; the share of
 queries reranking helps stays flat or falls on NQ, TripClick, and DBPedia but rises
-on HotpotQA. NQ, TripClick: exploratory.}
+on HotpotQA.}
 \label{fig:profile}
 \end{figure*}

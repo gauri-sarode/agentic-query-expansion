@@ -21,29 +21,30 @@
 \affiliation{\institution{Affiliation withheld for double-blind review}}
 
 \begin{abstract}
-Selective reranking spends an expensive cross-encoder only on the
-queries it will help. The usual gate is a query performance predictor
-(QPP): rerank when the first-stage ranking looks poor. We show why this
-gate misroutes. A fixed-pool reranker can rescue a query with no
-relevant document in its top ten only if one sits deeper in the pool,
-and across eight benchmarks a learned QPP gate ranks these repairable
-failures \emph{below} unrepairable ones (AUC $0.27$--$0.53$). The gate
-predicts difficulty; routing needs to know where the relevant document
-is. We therefore add eight \emph{depth-agreement} features, the
-agreement between BM25 and a small bi-encoder over the BM25 top 100,
-which cost one query encoding (about $7$\,ms against $0.1$--$1.3$\,s
-for reranking). In a two-stage protocol fixed before computing, adding
-them to a cheap benefit model improves budget-averaged routing gain on
-five of six development corpora and, pre-registered on two unseen
-corpora, on both (SCIDOCS $+0.003$ nDCG@10, Holm $p=0.03$; Quora
-$+0.014$, $p<0.001$), and raises the AUC for repairable failures on all
-eight; an ablation attributes the gain to the features aimed at deep
-matches. At equal compute it also beats paying for a partial rerank,
-and it matches or beats a supervised QPP baseline, BERT-QPP, which
-shares the gate's blind spot. The gains are modest and the bi-encoder may have seen Quora in
-training, but they show that an inexpensive signal aimed at
-the reranker's structural constraint, rather than more accurate
-difficulty prediction, is what selective reranking needs.
+Selective reranking applies an expensive cross-encoder only to the
+queries it will improve. The usual way to choose them is a query
+performance predictor (QPP): rerank when the first-stage BM25 ranking
+looks poor. We show that this choice misroutes. A reranker that
+reorders a fixed candidate pool can rescue a query with no relevant
+document in its top ten only if one sits lower in the pool. Across
+eight benchmarks, a learned QPP classifier of failure ranks these
+repairable failures \emph{below} unrepairable ones (AUC
+$0.27$--$0.53$): it predicts difficulty, not whether the repair is
+within reach. We add eight \emph{depth-agreement} features that
+compare BM25 with a small bi-encoder over the BM25 top 100; they cost
+one query encoding (about $7$\,ms, against $0.1$--$1.3$\,s for
+reranking). Under a protocol fixed before computing, adding them to a
+cheap model of reranking benefit improves routing on five of six
+development corpora and on both pre-registered unseen corpora (SCIDOCS
+$+0.003$ nDCG@10, Holm $p=0.03$; Quora $+0.014$, $p<0.001$), and raises
+the AUC for repairable failures on all eight. An ablation attributes
+the gain to the features aimed at deep matches. At equal compute the
+features beat a partial-rerank probe on five corpora, and they match or
+beat BERT-QPP, a supervised QPP baseline that shares the failure
+classifier's blind spot. The gains are modest, and the bi-encoder may
+have seen Quora in training. They show that selective reranking needs a
+cheap signal of whether the reranker can fix a query, not more accurate
+difficulty prediction.
 \end{abstract}
 
 \keywords{selective reranking, query performance prediction, uplift modelling, pre-registration}
@@ -88,7 +89,9 @@ from \emph{reachability}, the presence of a relevant document at BM25
 ranks 11--100, and show on eight corpora and three interventions that
 difficulty-based routing captures only a minority of the oracle's gain,
 ranks queries the reranker helps near chance, and ranks repairable
-failures below unrepairable ones.
+failures below unrepairable ones. A closed-loop expansion agent that
+checks its own actions shows the same gap, and its check inverts across
+traffic regimes.
 \textbf{(C2) Method.} Depth-agreement features: BM25--bi-encoder
 agreement over the candidate pool, a pre-reranking signal that targets
 reachability at $1$--$7\%$ of the reranker's cost.
@@ -271,6 +274,51 @@ whose relevant document is not in the pool at all, which no fixed-pool
 reranker can repair. Better difficulty prediction does not address
 this; a signal that looks into the pool might.
 
+\begin{table}[t]
+\caption{A closed-loop LLM expansion agent (test). Failure AUC: its
+pre-action failure classifier. Verifier AUC: its post-action check,
+which sees the rankings before and after expanding, for separating
+harmful expansions from the rest. Static QE and oracle: nDCG@10 gain
+over BM25 of expanding every query, and of choosing per query, with
+labels, between BM25 and expansion. $^*$: 95\% CI excludes zero.}
+\label{tab:agent}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Corpus & Failure AUC & Verifier AUC & Static QE & Oracle \\
+\midrule
+TripClick TAIL & $.649$ [$.618$, $.680$] & $.552$ [$.518$, $.586$] & $+.0007$ & $+.0246^*$ \\
+NQ             & $.680$ [$.658$, $.703$] & $.556$ [$.517$, $.594$] & $+.0025$ & $+.0415^*$ \\
+\midrule
+TripClick TORSO & -- & $.234$ [$.189$, $.281$] & $+.0021$ & $+.0187^*$ \\
+TripClick HEAD  & -- & $.143$ [$.107$, $.180$] & $+.0011$ & $+.0153^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Observing after acting does not close the gap.} One could hope
+that a router that acts first and checks afterwards escapes the
+problem. In a separate study in this project we built such a router
+for LLM expansion: an agent that reads retrieval telemetry, expands
+with a corpus-grounded LLM rewrite, verifies the result without labels
+and accepts, rolls back or replans (Table~\ref{tab:agent}). The same
+split appears. Its failure classifier reaches AUC $0.649$ on TripClick
+TAIL, but its verifier, which sees the rankings before and after
+expanding, separates harmful expansions at only $0.552$ (paired
+difference $+0.09$ [$0.045$, $0.136$]); on NQ the figures are $0.680$
+and $0.556$. Neither expanding every query, nor the agent ($+0.0009$),
+nor expanding only where the failure classifier fires ($+0.0027$
+[$-0.002$, $0.008$]) beats BM25 on TripClick TAIL, although a
+per-query oracle gains $+0.025$; the agent captures at most $12\%$ of
+that headroom at budgets of $20$--$40\%$ and costs $24\%$ more model
+calls. Calibrated on TAIL queries, the verifier ranks expansions
+\emph{backwards} on TripClick's more frequent TORSO and HEAD queries
+(AUC $0.23$, $0.14$; $400$ queries each). Post-action features describe
+how the ranking changed, not whether the change reached the relevant
+document, and a check fit to one traffic regime can invert in
+another.
+
 % =====================================================================
 \section{Depth-Agreement Features}
 \label{sec:method}
@@ -330,6 +378,23 @@ downloaded before the protocol was committed. BM25 is SQLite FTS5 over
 title and text; on SCIDOCS and Quora a query's own document is removed
 from its ranking.
 
+\textbf{Fitting, routing and timing.} Every model is fit once on
+fitting queries and scored once on test queries. Fitting queries are
+the validation queries for NQ ($800$) and TripClick ($1{,}175$), the
+train and validation splits for ArguAna, FiQA and HotpotQA, and
+Quora's dev queries; on DBPedia and SCIDOCS each query is scored by
+models fit on the other four folds. The failure gate is a logistic
+regression on standardised QPP features, fit on the same queries. The
+reranker is \texttt{cross-encoder/ms-marco-MiniLM-L6-v2}. At budget
+$b$, a router reranks the $\lfloor bn\rfloor$ test queries with the
+highest scores and leaves the rest in BM25 order; no threshold is
+learned. For the diagnosis, LLM expansion uses a deterministic rule to
+pick one of four expansion operators or none, then one greedy
+generation grounded in the top BM25 documents; PRF's depth, term count
+and interpolation weight are tuned on validation over $108$ settings.
+Latencies are medians over the same $50$ fitting queries per corpus,
+one query at a time after warm-up, on one Apple M4 laptop (16\,GB).
+
 \textbf{Two stages.} The protocol, committed before any feature was
 computed, fixed the features, models, folds and analyses. \emph{Stage
 1} (exploratory) compared Cheap+D with Cheap on the six development
@@ -375,7 +440,8 @@ nDCG@10 with 95\% CI; AUC $R\mid F$: reachability among failing queries
 for the gate and for Cheap+D. Status: dev = inspected development
 corpus (stage 1, exploratory); conf = pre-registered confirmation
 (stage 2); $^\dagger$ possible bi-encoder training exposure.
-BERT-QPP (as published) exploratory.}
+BERT-QPP (as published) exploratory. $^*$: the gate beats random
+(95\% CI above zero).}
 \label{tab:summary}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
@@ -388,12 +454,12 @@ Corpus & Status & $n$ & $\bar\Delta$ & $S$ & Probe20 & BERT-QPP & Cheap & Full+D
 NQ        & dev$^\dagger$ & 2{,}052 & $+.225$ & .02 & .32 & .16 & .13 & .25 & .25 & $+.013$ [$+.008$, $+.018$] & .35 & .63 \\
 TripClick & dev           & 1{,}175 & $-.028$ & .03 & .05 & .01 & $-.01$ & $-.02$ & $-.01$ & $-.000$ [$-.005$, $+.005$] & .45 & .53 \\
 ArguAna   & dev           & 430     & $-.071$ & $-.04$ & .04 & .05 & .04 & .10 & .13 & $+.011$ [$-.002$, $+.021$] & .27 & .46 \\
-FiQA      & dev           & 648     & $+.100$ & .13 & .11 & .14 & .04 & .23 & .24 & $+.013$ [$+.007$, $+.019$] & .53 & .59 \\
+FiQA      & dev           & 648     & $+.100$ & .13$^*$ & .11 & .14 & .04 & .23 & .24 & $+.013$ [$+.007$, $+.019$] & .53 & .59 \\
 DBPedia   & dev           & 400     & $+.135$ & .03 & .25 & .12 & .12 & .26 & .24 & $+.006$ [$+.001$, $+.012$] & .40 & .69 \\
-HotpotQA  & dev$^\dagger$ & 7{,}405 & $+.124$ & .36 & .48 & .46 & .38 & .53 & .52 & $+.009$ [$+.008$, $+.010$] & .37 & .65 \\
+HotpotQA  & dev$^\dagger$ & 7{,}405 & $+.124$ & .36$^*$ & .48 & .46 & .38 & .53 & .52 & $+.009$ [$+.008$, $+.010$] & .37 & .65 \\
 \midrule
 SCIDOCS   & conf          & 1{,}000 & $+.011$ & .06 & .08 & .08 & $-.00$ & .05 & .09 & $+.003$ [$+.000$, $+.005$] & .40 & .55 \\
-Quora     & conf$^\dagger$& 10{,}000& $+.031$ & .19 & .35 & .35 & .21 & .42 & .42 & $+.014$ [$+.012$, $+.016$] & .40 & .54 \\
+Quora     & conf$^\dagger$& 10{,}000& $+.031$ & .19$^*$ & .35 & .35 & .21 & .42 & .42 & $+.014$ [$+.012$, $+.016$] & .40 & .54 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -459,6 +525,18 @@ Quora$^\dagger$    & $+.013$ [$+.011$, $+.015$] & $+.003$ [$+.002$, $+.005$] & .
 \end{table*}
 
 \input{fig_budget_curves}
+
+\textbf{When does failure routing work?} The gate beats random on
+three corpora only: FiQA ($+0.008$ [$0.002$, $0.013$]), HotpotQA
+($+0.024$) and Quora ($+0.012$), starred in Table~\ref{tab:summary}.
+These are exactly the three where its AUC for helped queries is at
+least $0.52$ (Table~\ref{tab:diag}). Failure routing works where the
+queries it flags are also the ones the reranker helps, and fails where
+most of the gain lies on queries that already have a relevant document
+in the top ten, whatever its failure accuracy (AUC $0.76$ on DBPedia,
+where it ties random). Cheap+D beats random on six corpora; neither
+router beats random on TripClick, and on SCIDOCS Cheap+D's interval
+touches zero.
 
 \textbf{How does it compare with the alternatives?} Cheap+D beats the
 failure gate on six corpora ($+0.007$ to $+0.024$, all intervals above
@@ -541,6 +619,17 @@ bi-encoder may have seen in training, as it may NQ and HotpotQA. We report the g
 solution to selective reranking: most of the oracle--random gap
 remains open on every corpus.
 
+\textbf{What a practitioner should do.} Three steps follow from the
+results. First, measure the reranker's mean benefit on a sample: where
+it loses on average (TripClick, ArguAna), the best router we tested
+closes at most $13\%$ of the gap between random and the oracle, and
+abstention is the main lever. Second, where reranking helps, route by
+a model of benefit rather than a failure classifier, and add depth
+agreement when a bi-encoder index exists; it costs one query encoding
+and returns more per unit of compute than probing the reranker.
+Third, evaluate a router by its gain over random across budgets, with
+its own cost charged, not by failure-detection AUC.
+
 \textbf{Relation to uplift modelling.} Our benefit models are standard
 uplift regressors; the contribution is the covariate and the reason it
 works. Structural knowledge of the intervention (a fixed pool can only
@@ -552,6 +641,10 @@ for retrieval-augmented generation.
 \textbf{Limitations.} One reranker, one bi-encoder and BM25 pools only;
 with a dense first stage, depth agreement would need a second, lexical
 view. Three development corpora are small ($400$--$648$ test queries).
+Routers are fit and tested within one query distribution per corpus;
+the expansion agent's verifier inverted between TripClick's traffic
+regimes, and we have not tested whether depth-agreement routers
+transfer across such regimes.
 Budgets are averaged rather than optimised, and costs are single-machine
 medians. TripClick labels are clicks. Stage 1 used corpora inspected
 in earlier work and is exploratory; only Stage 2 is confirmatory, and
@@ -583,7 +676,7 @@ HotpotQA, SCIDOCS and Quora) are existing research benchmarks used
 under their licenses; TripClick is used for non-commercial research,
 and no model or per-query output fit on it is released. No
 human-subjects data was collected. Protocols, amendments and code are
-in the anonymized repository \tbd{new anonymous URL}. We used Claude
+in the anonymized repository \url{https://anonymous.4open.science/r/agentic-query-expansion-8939/}. We used Claude
 (Anthropic) to assist with the paper and code. The authors take full
 responsibility for the accuracy, originality, and integrity of the
 submitted work.
