@@ -1,0 +1,1340 @@
+{
+ "_note": "EXPLORATORY, configs/dense_guided_probe_precommit.json (committed before computing). Aggregates only.",
+ "nq": {
+  "n_test": 2052,
+  "censored_share_of_probed": 0.035,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": 0.1035,
+    "Mono_cheapD": 0.1123,
+    "Mono_cheapDDG": 0.1036,
+    "Mono_cheapDDBG": 0.1005,
+    "Mono_cheapDDG3": 0.1104,
+    "Mono_cheapDDG10": 0.09,
+    "Probe20": 0.0844
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0152,
+    "Mono_cheapDDG": 0.0872,
+    "Mono_cheapDDBG": 0.0872,
+    "Mono_cheapDDG3": 0.0674,
+    "Mono_cheapDDG10": 0.1365
+   },
+   "cost_ratio_probe20": 0.2102,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.0087,
+     "ci": [
+      -0.0123,
+      -0.0047
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0193,
+     "ci": [
+      0.0147,
+      0.0235
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": 0.0001,
+     "ci": [
+      -0.0047,
+      0.0057
+     ],
+     "p": 0.8588
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": -0.0019,
+     "ci": [
+      -0.0059,
+      0.0018
+     ],
+     "p": 0.2998
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": -0.0223,
+     "ci": [
+      -0.0261,
+      -0.0183
+     ],
+     "p": 0.0001
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": 0.1035,
+    "Mono_cheapD": 0.1161,
+    "Probe20": 0.123,
+    "Mono_cheapDDG": 0.128,
+    "Mono_cheapDDBG": 0.1244,
+    "Mono_cheapDDG3": 0.1288,
+    "Mono_cheapDDG10": 0.1256
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.012,
+     "ci": [
+      0.0079,
+      0.0154
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": 0.0037,
+     "ci": [
+      0.0002,
+      0.0067
+     ],
+     "p": 0.0342
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0051,
+     "ci": [
+      -0.0003,
+      0.01
+     ],
+     "p": 0.0612
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": 0.1313,
+     "ci": [
+      0.0827,
+      0.1779
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.2528,
+     "ci": [
+      0.2045,
+      0.301
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.3689,
+     "ci": [
+      0.3215,
+      0.4102
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.3333,
+     "ci": [
+      0.2862,
+      0.3791
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.3198,
+     "ci": [
+      0.275,
+      0.3626
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.575,
+   "Mono_cheapD": 0.6196,
+   "Probe20": 0.6622,
+   "Mono_cheapDDG": 0.6712,
+   "Mono_cheapDDBG": 0.6694,
+   "Mono_cheapDDG3": 0.6723,
+   "Mono_cheapDDG10": 0.6591
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5694,
+   "Mono_cheapD": 0.6332,
+   "Probe20": 0.6216,
+   "Mono_cheapDDG": 0.6693,
+   "Mono_cheapDDBG": 0.6607,
+   "Mono_cheapDDG3": 0.6732,
+   "Mono_cheapDDG10": 0.6561
+  }
+ },
+ "tripclick": {
+  "n_test": 1175,
+  "censored_share_of_probed": 0.0717,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": -0.0118,
+    "Mono_cheapD": -0.0113,
+    "Mono_cheapDDG": -0.0075,
+    "Mono_cheapDDBG": -0.0065,
+    "Mono_cheapDDG3": -0.0086,
+    "Mono_cheapDDG10": -0.0073,
+    "Probe20": -0.0056
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0075,
+    "Mono_cheapDDG": 0.0684,
+    "Mono_cheapDDBG": 0.0684,
+    "Mono_cheapDDG3": 0.0481,
+    "Mono_cheapDDG10": 0.1191
+   },
+   "cost_ratio_probe20": 0.188,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0038,
+     "ci": [
+      -0.0002,
+      0.0077
+     ],
+     "p": 0.06
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": -0.0019,
+     "ci": [
+      -0.008,
+      0.0035
+     ],
+     "p": 0.4444
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": 0.0042,
+     "ci": [
+      -0.0018,
+      0.0092
+     ],
+     "p": 0.1732
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": 0.0028,
+     "ci": [
+      -0.0009,
+      0.0068
+     ],
+     "p": 0.1262
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": 0.004,
+     "ci": [
+      0.0005,
+      0.0084
+     ],
+     "p": 0.029
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": -0.0118,
+    "Mono_cheapD": -0.0118,
+    "Probe20": -0.0077,
+    "Mono_cheapDDG": -0.01,
+    "Mono_cheapDDBG": -0.0078,
+    "Mono_cheapDDG3": -0.0084,
+    "Mono_cheapDDG10": -0.0086
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0017,
+     "ci": [
+      -0.0021,
+      0.0058
+     ],
+     "p": 0.3588
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": -0.0023,
+     "ci": [
+      -0.006,
+      0.0016
+     ],
+     "p": 0.2628
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": -0.0023,
+     "ci": [
+      -0.0086,
+      0.0046
+     ],
+     "p": 0.5422
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": -0.0095,
+     "ci": [
+      -0.0738,
+      0.0607
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": -0.0096,
+     "ci": [
+      -0.0757,
+      0.0598
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.0154,
+     "ci": [
+      -0.0596,
+      0.0918
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.0482,
+     "ci": [
+      -0.0248,
+      0.1224
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.0488,
+     "ci": [
+      -0.0258,
+      0.1211
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.4795,
+   "Mono_cheapD": 0.4714,
+   "Probe20": 0.5185,
+   "Mono_cheapDDG": 0.5028,
+   "Mono_cheapDDBG": 0.5014,
+   "Mono_cheapDDG3": 0.5035,
+   "Mono_cheapDDG10": 0.4904
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5027,
+   "Mono_cheapD": 0.5264,
+   "Probe20": 0.4556,
+   "Mono_cheapDDG": 0.5006,
+   "Mono_cheapDDBG": 0.4967,
+   "Mono_cheapDDG3": 0.5121,
+   "Mono_cheapDDG10": 0.5181
+  }
+ },
+ "arguana": {
+  "n_test": 430,
+  "censored_share_of_probed": 0.0642,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": -0.0237,
+    "Mono_cheapD": -0.0124,
+    "Mono_cheapDDG": -0.0164,
+    "Mono_cheapDDBG": -0.0116,
+    "Mono_cheapDDG3": -0.0094,
+    "Mono_cheapDDG10": -0.0073,
+    "Probe20": -0.0163
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0165,
+    "Mono_cheapDDG": 0.0855,
+    "Mono_cheapDDBG": 0.0855,
+    "Mono_cheapDDG3": 0.0657,
+    "Mono_cheapDDG10": 0.135
+   },
+   "cost_ratio_probe20": 0.2077,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.004,
+     "ci": [
+      -0.0134,
+      0.0045
+     ],
+     "p": 0.323
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": -0.0,
+     "ci": [
+      -0.0123,
+      0.0116
+     ],
+     "p": 0.95
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": 0.0074,
+     "ci": [
+      -0.0064,
+      0.0201
+     ],
+     "p": 0.3078
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": 0.003,
+     "ci": [
+      -0.007,
+      0.0101
+     ],
+     "p": 0.7564
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": 0.0051,
+     "ci": [
+      -0.0048,
+      0.0134
+     ],
+     "p": 0.3746
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": -0.0237,
+    "Mono_cheapD": -0.0124,
+    "Probe20": -0.0243,
+    "Mono_cheapDDG": -0.0217,
+    "Mono_cheapDDBG": -0.0151,
+    "Mono_cheapDDG3": -0.0145,
+    "Mono_cheapDDG10": -0.0133
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.0094,
+     "ci": [
+      -0.0172,
+      -0.0001
+     ],
+     "p": 0.0486
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": -0.0066,
+     "ci": [
+      -0.0149,
+      0.002
+     ],
+     "p": 0.134
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0026,
+     "ci": [
+      -0.0128,
+      0.0164
+     ],
+     "p": 0.8044
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": 0.0397,
+     "ci": [
+      -0.0554,
+      0.1505
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.1347,
+     "ci": [
+      0.0337,
+      0.2222
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.0564,
+     "ci": [
+      -0.0456,
+      0.1586
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.112,
+     "ci": [
+      0.0115,
+      0.2071
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.035,
+     "ci": [
+      -0.0675,
+      0.1511
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.4941,
+   "Mono_cheapD": 0.5515,
+   "Probe20": 0.4872,
+   "Mono_cheapDDG": 0.4912,
+   "Mono_cheapDDBG": 0.506,
+   "Mono_cheapDDG3": 0.5325,
+   "Mono_cheapDDG10": 0.5241
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4531,
+   "Mono_cheapD": 0.4572,
+   "Probe20": 0.3775,
+   "Mono_cheapDDG": 0.5189,
+   "Mono_cheapDDBG": 0.4778,
+   "Mono_cheapDDG3": 0.5419,
+   "Mono_cheapDDG10": 0.5173
+  }
+ },
+ "fiqa": {
+  "n_test": 648,
+  "censored_share_of_probed": 0.0617,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": 0.0428,
+    "Mono_cheapD": 0.0547,
+    "Mono_cheapDDG": 0.0352,
+    "Mono_cheapDDBG": 0.0333,
+    "Mono_cheapDDG3": 0.0375,
+    "Mono_cheapDDG10": 0.0305,
+    "Probe20": 0.0265
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0087,
+    "Mono_cheapDDG": 0.2046,
+    "Mono_cheapDDBG": 0.2046,
+    "Mono_cheapDDG3": 0.1875,
+    "Mono_cheapDDG10": 0.2474
+   },
+   "cost_ratio_probe20": 0.3157,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.0195,
+     "ci": [
+      -0.0243,
+      -0.0154
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0087,
+     "ci": [
+      0.0032,
+      0.0139
+     ],
+     "p": 0.0012
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": -0.0076,
+     "ci": [
+      -0.0143,
+      -0.0016
+     ],
+     "p": 0.0134
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": -0.0172,
+     "ci": [
+      -0.0214,
+      -0.0125
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": -0.0242,
+     "ci": [
+      -0.0292,
+      -0.0189
+     ],
+     "p": 0.0001
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": 0.0428,
+    "Mono_cheapD": 0.0554,
+    "Probe20": 0.0472,
+    "Mono_cheapDDG": 0.0573,
+    "Mono_cheapDDBG": 0.0546,
+    "Mono_cheapDDG3": 0.0587,
+    "Mono_cheapDDG10": 0.0589
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0019,
+     "ci": [
+      -0.0031,
+      0.006
+     ],
+     "p": 0.5398
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": 0.0027,
+     "ci": [
+      -0.0019,
+      0.008
+     ],
+     "p": 0.2384
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0101,
+     "ci": [
+      0.0025,
+      0.018
+     ],
+     "p": 0.0078
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": 0.0439,
+     "ci": [
+      -0.045,
+      0.1412
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.2428,
+     "ci": [
+      0.1588,
+      0.3275
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.2735,
+     "ci": [
+      0.1814,
+      0.3595
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.2302,
+     "ci": [
+      0.1376,
+      0.3112
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.1138,
+     "ci": [
+      0.0126,
+      0.2166
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.5281,
+   "Mono_cheapD": 0.6239,
+   "Probe20": 0.5771,
+   "Mono_cheapDDG": 0.6071,
+   "Mono_cheapDDBG": 0.6144,
+   "Mono_cheapDDG3": 0.6318,
+   "Mono_cheapDDG10": 0.6241
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5397,
+   "Mono_cheapD": 0.5912,
+   "Probe20": 0.5079,
+   "Mono_cheapDDG": 0.5912,
+   "Mono_cheapDDBG": 0.5842,
+   "Mono_cheapDDG3": 0.6058,
+   "Mono_cheapDDG10": 0.6078
+  }
+ },
+ "dbpedia": {
+  "n_test": 400,
+  "censored_share_of_probed": 0.0705,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": 0.0605,
+    "Mono_cheapD": 0.0593,
+    "Mono_cheapDDG": 0.0443,
+    "Mono_cheapDDBG": 0.0429,
+    "Mono_cheapDDG3": 0.0472,
+    "Mono_cheapDDG10": 0.0383,
+    "Probe20": 0.0399
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.045,
+    "Mono_cheapDDG": 0.1631,
+    "Mono_cheapDDBG": 0.1631,
+    "Mono_cheapDDG3": 0.1443,
+    "Mono_cheapDDG10": 0.21
+   },
+   "cost_ratio_probe20": 0.2494,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.015,
+     "ci": [
+      -0.0188,
+      -0.0095
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0044,
+     "ci": [
+      0.0003,
+      0.0096
+     ],
+     "p": 0.0412
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": -0.0162,
+     "ci": [
+      -0.0215,
+      -0.01
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": -0.0121,
+     "ci": [
+      -0.0166,
+      -0.0077
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": -0.021,
+     "ci": [
+      -0.0257,
+      -0.0159
+     ],
+     "p": 0.0001
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": 0.0605,
+    "Mono_cheapD": 0.0663,
+    "Probe20": 0.0672,
+    "Mono_cheapDDG": 0.0691,
+    "Mono_cheapDDBG": 0.0664,
+    "Mono_cheapDDG3": 0.0687,
+    "Mono_cheapDDG10": 0.0692
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0028,
+     "ci": [
+      -0.0016,
+      0.0076
+     ],
+     "p": 0.2122
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": 0.0027,
+     "ci": [
+      -0.0005,
+      0.0075
+     ],
+     "p": 0.0914
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.002,
+     "ci": [
+      -0.0038,
+      0.0085
+     ],
+     "p": 0.4576
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": 0.1245,
+     "ci": [
+      0.0274,
+      0.2299
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.2351,
+     "ci": [
+      0.1254,
+      0.351
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.2882,
+     "ci": [
+      0.1961,
+      0.3891
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.2371,
+     "ci": [
+      0.1264,
+      0.3294
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.2511,
+     "ci": [
+      0.1426,
+      0.3551
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.58,
+   "Mono_cheapD": 0.6619,
+   "Probe20": 0.5813,
+   "Mono_cheapDDG": 0.6621,
+   "Mono_cheapDDBG": 0.6607,
+   "Mono_cheapDDG3": 0.6611,
+   "Mono_cheapDDG10": 0.6718
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4564,
+   "Mono_cheapD": 0.6859,
+   "Probe20": 0.562,
+   "Mono_cheapDDG": 0.6177,
+   "Mono_cheapDDBG": 0.6859,
+   "Mono_cheapDDG3": 0.617,
+   "Mono_cheapDDG10": 0.6479
+  }
+ },
+ "hotpotqa": {
+  "n_test": 7405,
+  "censored_share_of_probed": 0.0877,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": 0.0745,
+    "Mono_cheapD": 0.0786,
+    "Mono_cheapDDG": 0.0597,
+    "Mono_cheapDDBG": 0.0591,
+    "Mono_cheapDDG3": 0.0622,
+    "Mono_cheapDDG10": 0.0531,
+    "Probe20": 0.0483
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0325,
+    "Mono_cheapDDG": 0.1701,
+    "Mono_cheapDDBG": 0.1701,
+    "Mono_cheapDDG3": 0.1517,
+    "Mono_cheapDDG10": 0.216
+   },
+   "cost_ratio_probe20": 0.266,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.0189,
+     "ci": [
+      -0.02,
+      -0.0178
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0113,
+     "ci": [
+      0.0103,
+      0.0124
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": -0.0149,
+     "ci": [
+      -0.0164,
+      -0.0134
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": -0.0164,
+     "ci": [
+      -0.0174,
+      -0.0154
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": -0.0255,
+     "ci": [
+      -0.0268,
+      -0.0243
+     ],
+     "p": 0.0001
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": 0.0745,
+    "Mono_cheapD": 0.0838,
+    "Probe20": 0.081,
+    "Mono_cheapDDG": 0.0871,
+    "Mono_cheapDDBG": 0.0861,
+    "Mono_cheapDDG3": 0.0871,
+    "Mono_cheapDDG10": 0.0869
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0033,
+     "ci": [
+      0.0024,
+      0.0042
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": 0.001,
+     "ci": [
+      0.0003,
+      0.0018
+     ],
+     "p": 0.0078
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0061,
+     "ci": [
+      0.0048,
+      0.0073
+     ],
+     "p": 0.0001
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": 0.3798,
+     "ci": [
+      0.3573,
+      0.404
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.5198,
+     "ci": [
+      0.4972,
+      0.5408
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.5702,
+     "ci": [
+      0.5482,
+      0.5896
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.5549,
+     "ci": [
+      0.5325,
+      0.5746
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.478,
+     "ci": [
+      0.4531,
+      0.5007
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.6783,
+   "Mono_cheapD": 0.7259,
+   "Probe20": 0.7183,
+   "Mono_cheapDDG": 0.7534,
+   "Mono_cheapDDBG": 0.7506,
+   "Mono_cheapDDG3": 0.7563,
+   "Mono_cheapDDG10": 0.7502
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.5588,
+   "Mono_cheapD": 0.6457,
+   "Probe20": 0.5456,
+   "Mono_cheapDDG": 0.6883,
+   "Mono_cheapDDBG": 0.6516,
+   "Mono_cheapDDG3": 0.6942,
+   "Mono_cheapDDG10": 0.6809
+  }
+ },
+ "scidocs": {
+  "n_test": 1000,
+  "censored_share_of_probed": 0.1172,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": 0.0045,
+    "Mono_cheapD": 0.0071,
+    "Mono_cheapDDG": 0.0071,
+    "Mono_cheapDDBG": 0.006,
+    "Mono_cheapDDG3": 0.0074,
+    "Mono_cheapDDG10": 0.0057,
+    "Mono_cheapDDGunc": 0.0072,
+    "Probe20": 0.0047
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0094,
+    "Mono_cheapDDG": 0.071,
+    "Mono_cheapDDBG": 0.071,
+    "Mono_cheapDDG3": 0.0505,
+    "Mono_cheapDDG10": 0.1224,
+    "Mono_cheapDDGunc": 0.071
+   },
+   "cost_ratio_probe20": 0.1787,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.0001,
+     "ci": [
+      -0.0016,
+      0.0021
+     ],
+     "p": 0.7936
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0023,
+     "ci": [
+      -0.0,
+      0.0051
+     ],
+     "p": 0.0514
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": 0.0026,
+     "ci": [
+      0.0003,
+      0.0053
+     ],
+     "p": 0.0208
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": 0.0003,
+     "ci": [
+      -0.0017,
+      0.0023
+     ],
+     "p": 0.7434
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": -0.0014,
+     "ci": [
+      -0.0034,
+      0.0009
+     ],
+     "p": 0.2586
+    },
+    "Mono_cheapDDGunc - Mono_cheapD": {
+     "estimate": 0.0001,
+     "ci": [
+      -0.002,
+      0.0023
+     ],
+     "p": 0.9284
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": 0.0045,
+    "Mono_cheapD": 0.0073,
+    "Probe20": 0.0071,
+    "Mono_cheapDDG": 0.0087,
+    "Mono_cheapDDBG": 0.0074,
+    "Mono_cheapDDG3": 0.0079,
+    "Mono_cheapDDG10": 0.0076,
+    "Mono_cheapDDGunc": 0.0086
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0014,
+     "ci": [
+      -0.0006,
+      0.0033
+     ],
+     "p": 0.1876
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": 0.0013,
+     "ci": [
+      -0.0007,
+      0.0031
+     ],
+     "p": 0.2052
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0015,
+     "ci": [
+      -0.0016,
+      0.0045
+     ],
+     "p": 0.3432
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": -0.0013,
+     "ci": [
+      -0.0744,
+      0.0747
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.0873,
+     "ci": [
+      -0.0052,
+      0.1662
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.1315,
+     "ci": [
+      0.046,
+      0.2097
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.0912,
+     "ci": [
+      0.0006,
+      0.17
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.0832,
+     "ci": [
+      -0.0004,
+      0.1598
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.5005,
+   "Mono_cheapD": 0.529,
+   "Probe20": 0.5415,
+   "Mono_cheapDDG": 0.5469,
+   "Mono_cheapDDBG": 0.518,
+   "Mono_cheapDDG3": 0.5481,
+   "Mono_cheapDDG10": 0.5443,
+   "Mono_cheapDDGunc": 0.5554
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4958,
+   "Mono_cheapD": 0.5539,
+   "Probe20": 0.4972,
+   "Mono_cheapDDG": 0.5672,
+   "Mono_cheapDDBG": 0.5613,
+   "Mono_cheapDDG3": 0.5583,
+   "Mono_cheapDDG10": 0.5623,
+   "Mono_cheapDDGunc": 0.5801
+  }
+ },
+ "quora": {
+  "n_test": 10000,
+  "censored_share_of_probed": 0.036,
+  "equal_compute": {
+   "routing_gain": {
+    "Mono_cheap": 0.0255,
+    "Mono_cheapD": 0.0344,
+    "Mono_cheapDDG": 0.0296,
+    "Mono_cheapDDBG": 0.0301,
+    "Mono_cheapDDG3": 0.0301,
+    "Mono_cheapDDG10": 0.0268,
+    "Mono_cheapDDGunc": 0.0297,
+    "Probe20": 0.0203
+   },
+   "cost_ratio": {
+    "Mono_cheap": 0.0,
+    "Mono_cheapD": 0.0688,
+    "Mono_cheapDDG": 0.1695,
+    "Mono_cheapDDBG": 0.1695,
+    "Mono_cheapDDG3": 0.1504,
+    "Mono_cheapDDG10": 0.2173,
+    "Mono_cheapDDGunc": 0.1695
+   },
+   "cost_ratio_probe20": 0.2346,
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": -0.0048,
+     "ci": [
+      -0.006,
+      -0.0037
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.0093,
+     "ci": [
+      0.0078,
+      0.0108
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG - Mono_cheap": {
+     "estimate": 0.0041,
+     "ci": [
+      0.0021,
+      0.0061
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG3 - Mono_cheapD": {
+     "estimate": -0.0044,
+     "ci": [
+      -0.0055,
+      -0.0033
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDG10 - Mono_cheapD": {
+     "estimate": -0.0076,
+     "ci": [
+      -0.0089,
+      -0.0064
+     ],
+     "p": 0.0001
+    },
+    "Mono_cheapDDGunc - Mono_cheapD": {
+     "estimate": -0.0048,
+     "ci": [
+      -0.0059,
+      -0.0037
+     ],
+     "p": 0.0001
+    }
+   }
+  },
+  "fixed_share": {
+   "routing_gain": {
+    "Mono_cheap": 0.0255,
+    "Mono_cheapD": 0.0391,
+    "Probe20": 0.0344,
+    "Mono_cheapDDG": 0.0414,
+    "Mono_cheapDDBG": 0.0419,
+    "Mono_cheapDDG3": 0.0411,
+    "Mono_cheapDDG10": 0.0419,
+    "Mono_cheapDDGunc": 0.0415
+   },
+   "contrasts": {
+    "Mono_cheapDDG - Mono_cheapD": {
+     "estimate": 0.0023,
+     "ci": [
+      0.0013,
+      0.0035
+     ],
+     "p": 0.0002
+    },
+    "Mono_cheapDDG - Mono_cheapDDBG": {
+     "estimate": -0.0005,
+     "ci": [
+      -0.0016,
+      0.0005
+     ],
+     "p": 0.3184
+    },
+    "Mono_cheapDDG - Probe20": {
+     "estimate": 0.007,
+     "ci": [
+      0.0048,
+      0.0091
+     ],
+     "p": 0.0001
+    }
+   },
+   "gap_closure": {
+    "Mono_cheap": {
+     "estimate": 0.2077,
+     "ci": [
+      0.1793,
+      0.2355
+     ]
+    },
+    "Mono_cheapD": {
+     "estimate": 0.4244,
+     "ci": [
+      0.3941,
+      0.4508
+     ]
+    },
+    "Mono_cheapDDG": {
+     "estimate": 0.4616,
+     "ci": [
+      0.4317,
+      0.489
+     ]
+    },
+    "Mono_cheapDDBG": {
+     "estimate": 0.4696,
+     "ci": [
+      0.441,
+      0.4958
+     ]
+    },
+    "Probe20": {
+     "estimate": 0.3497,
+     "ci": [
+      0.3166,
+      0.3805
+     ]
+    }
+   }
+  },
+  "helped_auc": {
+   "Mono_cheap": 0.6817,
+   "Mono_cheapD": 0.7307,
+   "Probe20": 0.654,
+   "Mono_cheapDDG": 0.728,
+   "Mono_cheapDDBG": 0.7349,
+   "Mono_cheapDDG3": 0.7258,
+   "Mono_cheapDDG10": 0.7389,
+   "Mono_cheapDDGunc": 0.73
+  },
+  "reachability_auc": {
+   "Mono_cheap": 0.4531,
+   "Mono_cheapD": 0.5367,
+   "Probe20": 0.4096,
+   "Mono_cheapDDG": 0.5324,
+   "Mono_cheapDDBG": 0.5268,
+   "Mono_cheapDDG3": 0.5341,
+   "Mono_cheapDDG10": 0.5449,
+   "Mono_cheapDDGunc": 0.5377
+  }
+ },
+ "primary_holm": {
+  "nq": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "fiqa": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "dbpedia": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "hotpotqa": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "quora": {
+   "p": 0.0001,
+   "p_holm": 0.0008,
+   "reject": true
+  },
+  "tripclick": {
+   "p": 0.06,
+   "p_holm": 0.18,
+   "reject": false
+  },
+  "arguana": {
+   "p": 0.323,
+   "p_holm": 0.646,
+   "reject": false
+  },
+  "scidocs": {
+   "p": 0.7936,
+   "p_holm": 0.7936,
+   "reject": false
+  }
+ },
+ "go_rule": {
+  "positive": 1,
+  "holm_significant_positive": 0,
+  "go": false
+ }
+}

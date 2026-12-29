@@ -99,8 +99,10 @@ Depth agreement improves routing on seven of eight corpora, confirmed on
 both unseen ones, and raises reachability AUC on all eight. An ablation
 attributes the gain to the reachability-oriented features. We compare
 against a learned failure gate, a partial-reranking probe at equal
-budget and at equal compute, and an external supervised QPP baseline,
-BERT-QPP~\cite{bert-qpp}, and report every pre-committed result,
+budget and at equal compute, an external supervised QPP baseline,
+BERT-QPP~\cite{bert-qpp}, and a cross-encoder probe aimed by the
+bi-encoder, which predicts better than D but does not pay for its
+cost. We report every pre-committed result,
 including the null corpus and the contamination risk.
 
 % =====================================================================
@@ -141,7 +143,7 @@ retrieval fuses the two rankings; we use their disagreement only as a
 routing signal, leaving the ranking to the reranker. LLM query expansion
 helps some queries and harms
 others~\cite{weller-qe-fails,qe-fails-unfamiliar}, and selecting among
-LLM rewrites captures little oracle headroom~\cite{prior-anon}; we
+LLM rewrites captures little oracle headroom~\cite{sarode-selection-gap}; we
 include expansion only in the diagnosis.
 
 % =====================================================================
@@ -258,8 +260,7 @@ helped queries at $0.43$--$0.64$ on seven corpora; only on Quora, where
 failure is rare ($6\%$) and usually rescued ($62\%$), are the two close
 ($0.82$, $0.73$). Figure~\ref{fig:profile} shows the shape: the failure
 rate climbs with the gate's score while the helped rate stays flat or
-falls. In an earlier, pre-registered phase of this project the gap replicated
-on FiQA, DBPedia and HotpotQA (Holm $p<0.001$ each).
+falls.
 
 \textbf{Reachability explains why.} Among failing queries, $51$--$83\%$
 are reachable. Reachability is a necessary condition for rescue, yet
@@ -315,8 +316,8 @@ which cost $0.03$--$2.8$\,s per query in our implementation.
 \label{sec:protocol}
 
 \textbf{Corpora.} Development (stage 1): BEIR NQ~\cite{beir,natural-questions}
-($2{,}052$ test queries), TripClick~\cite{tripclick} TAIL ($1{,}175$;
-click-derived labels), ArguAna~\cite{arguana} ($430$),
+($2{,}052$ test queries), the TripClick~\cite{tripclick} TAIL
+split, with click-derived labels ($1{,}175$), ArguAna~\cite{arguana} ($430$),
 FiQA~\cite{fiqa} ($648$), DBPedia-Entity~\cite{dbpedia-entity} ($400$,
 5-fold cross-fitting) and HotpotQA~\cite{hotpotqa} ($7{,}405$). All
 six were inspected in an earlier phase of this project. For the
@@ -494,6 +495,23 @@ Paying for D still beats the free Cheap router on six corpora; on
 DBPedia, where encoding costs $4.5\%$ of a rerank, the gain vanishes
 ($-0.001$).
 
+\textbf{Is a targeted probe worth paying for?} If D points at the deep
+documents worth promoting, the cross-encoder could check them directly.
+Under a separate exploratory protocol, committed before computing, we
+added to Cheap+D the cross-encoder scores of the five deep documents
+(BM25 ranks 11--100) with the highest bi-encoder cosine, plus the BM25
+top document. At equal budget this predicts better: it beats Cheap+D on
+seven corpora, significantly on NQ ($+0.012$ [$0.008$, $0.015$]),
+HotpotQA and Quora, and beats the same probe taken from the next BM25
+ranks on NQ and HotpotQA, so the dense choice of documents matters. At
+equal compute it fails the protocol's go rule: its six cross-encoder
+pairs cost an estimated $7$--$20\%$ of a full rerank for every query,
+and it loses to Cheap+D on five corpora ($-0.005$ to $-0.020$, Holm
+$p<0.001$), and its one positive difference (TripClick, $+0.004$) is
+not significant. It still beats Probe20 at equal compute on five
+corpora, SCIDOCS borderline. Better information that must be bought per query loses to
+a weaker signal that is almost free.
+
 \textbf{Where does it not help?} On TripClick, where reranking loses
 on average and relevance labels are sparse clicks, no pre-reranking
 router beats random by a resolvable margin, with or without D. On SCIDOCS the
@@ -514,7 +532,9 @@ mechanism holds on all eight: reachability AUC rises with D, and an
 ablation attributes the routing gain to the features aimed at deep
 matches. An external supervised QPP model, trained on the same data,
 shares the failure gate's blind spot, so it is not a weakness of our
-gate's features alone. The improvement
+gate's features alone. Spending more to observe the pool does not pay:
+a cross-encoder probe aimed by the bi-encoder predicts benefit better
+than D but loses to it once its cost is charged. The improvement
 is modest: up to $0.014$ nDCG@10 averaged over budgets, and $0.003$ on
 the cleanest unseen corpus. The largest gain is on Quora, which the
 bi-encoder may have seen in training, as it may NQ and HotpotQA. We report the gains at that size rather than as a
@@ -535,7 +555,12 @@ view. Three development corpora are small ($400$--$648$ test queries).
 Budgets are averaged rather than optimised, and costs are single-machine
 medians. TripClick labels are clicks. Stage 1 used corpora inspected
 in earlier work and is exploratory; only Stage 2 is confirmatory, and
-the BERT-QPP comparison is exploratory. Exploratory intervals are not
+the BERT-QPP and targeted-probe comparisons are exploratory. The
+targeted probe reuses cached cross-encoder scores (documents outside
+the BM25 top 20 and the reranked top 50 get a fixed low score; full
+scores on SCIDOCS and Quora give the same result), and its cost is
+interpolated from measured probe and rerank latencies rather than
+timed. Exploratory intervals are not
 corrected across analyses. All pre-committed results are reported.
 
 % =====================================================================
